@@ -6,3 +6,4 @@ Appunti organizzati per argomento:
 - [Capitolo 2 — Sistemi lineari](Sistemi%20lineari/Sistemi%20lineari.md)
 - [Capitolo 3 — Matrici](Matrici/Matrici.md)
 - [Capitolo 4 — Spazi vettoriali](Spazi%20vettoriali/Spazi%20vettoriali.md)
+- [Capitolo 5 — Il determinante](Il%20determinante/Il%20determinante.md)

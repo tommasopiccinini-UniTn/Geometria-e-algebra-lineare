@@ -56,7 +56,7 @@ Riferimento: § 5.1.3, p. 112 della dispensa. [Spiegazione ed esempi](Il%20deter
 Per ogni matrice quadrata $A\in M_n(\mathbb R)$:
 
 ```math
-\large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
+\large\boxed{\det(A)\neq0\iff\mathrm{rg}(A)=n\iff A\text{ invertibile}}
 ```
 
 Se $\det(A)=0$, il rango è minore di $n$ e la matrice non è invertibile. Il determinante nullo non fornisce il rango esatto.

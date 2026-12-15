@@ -8,6 +8,7 @@
 Il determinante associa a ogni matrice quadrata reale un numero reale:
 
 ```math
+\large
 \det:M_n(\mathbb R)\longrightarrow\mathbb R.
 ```
 
@@ -17,12 +18,14 @@ Indicando con $A_{ij}$ la sottomatrice ottenuta eliminando la riga $i$ e la colo
 - Per $n\geq2$, si sviluppa lungo la prima colonna:
 
 ```math
+\large
 \det(A)=\sum_{i=1}^{n}(-1)^{i+1}a_{i1}\det(A_{i1}).
 ```
 
 ### Matrici 2×2
 
 ```math
+\large
 A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
 \qquad \det(A)=ad-bc.
 ```
@@ -34,6 +37,7 @@ Si sottrae il prodotto della diagonale secondaria da quello della diagonale prin
 </p>
 
 ```math
+\large
 \det(A)=\color{green}{ad}-\color{red}{bc}
 ```
 
@@ -41,6 +45,7 @@ Si sottrae il prodotto della diagonale secondaria da quello della diagonale prin
 🔴 Diagonale secondaria: prodotto da sottrarre.
 
 ```math
+\large
 \det\begin{pmatrix}3&2\\1&4\end{pmatrix}=3\cdot4-2\cdot1=10.
 ```
 
@@ -49,6 +54,7 @@ Nota: nell'Esempio 67 della dispensa compare un refuso; il secondo prodotto corr
 Per una matrice triangolare superiore o diagonale, il determinante è il prodotto degli elementi della diagonale principale:
 
 ```math
+\large
 \det(A)=\prod_{i=1}^{n}a_{ii}.
 ```
 
@@ -59,12 +65,14 @@ Il Teorema 5.1.1.1 (p. 110) generalizza la definizione precedente: si può svilu
 Sviluppo lungo la colonna $j$ fissata (formula 5.1 della dispensa):
 
 ```math
+\large
 \det(A)=\sum_{i=1}^{n}(-1)^{i+j}a_{ij}\det(A_{ij}).
 ```
 
 Analogamente, lungo la riga $i$ fissata:
 
 ```math
+\large
 \det(A)=\sum_{j=1}^{n}(-1)^{i+j}a_{ij}\det(A_{ij}).
 ```
 
@@ -85,10 +93,12 @@ Schema dei segni:
 ### Sviluppo lungo la prima riga di una matrice 3×3
 
 ```math
+\large
 A=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}
 ```
 
 ```math
+\large
 \begin{aligned}
 \det(A)&=a(ei-fh)-b(di-fg)\\
 &\quad+c(dh-eg).
@@ -98,10 +108,11 @@ A=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}
 Esempio del ripasso:
 
 ```math
+\large
 A=\begin{pmatrix}2&1&0\\1&3&2\\0&1&2\end{pmatrix}
 ```
 
-🟢 **Primo elemento: +2**
+#### 🟢 Primo elemento: +2
 
 Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'elemento scelto e le celle del minore corrispondente; in grigio gli elementi esclusi. Nei passaggi con segno negativo lo sfondo è rosso.
 
@@ -110,11 +121,12 @@ Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'element
 </p>
 
 ```math
+\large
 \color{green}{+2}\begin{vmatrix}3&2\\1&2\end{vmatrix}
 =2(6-2)=8
 ```
 
-🔴 **Secondo elemento: −1**
+#### 🔴 Secondo elemento: −1
 
 Si elimina la prima riga e la seconda colonna.
 
@@ -123,11 +135,12 @@ Si elimina la prima riga e la seconda colonna.
 </p>
 
 ```math
+\large
 \color{red}{-1}\begin{vmatrix}1&2\\0&2\end{vmatrix}
 =-1(2-0)=-2
 ```
 
-🟢 **Terzo elemento: +0**
+#### 🟢 Terzo elemento: +0
 
 Si elimina la prima riga e la terza colonna. Poiché il coefficiente è zero, il contributo è nullo.
 
@@ -136,24 +149,28 @@ Si elimina la prima riga e la terza colonna. Poiché il coefficiente è zero, il
 </p>
 
 ```math
+\large
 \color{green}{+0}\begin{vmatrix}1&3\\0&1\end{vmatrix}=0
 ```
 
-**Risultato finale**
+#### Risultato finale
 
 ```math
+\large
 \det(A)=\color{green}{8}\color{red}{-2}+0=\boxed{6}
 ```
 
 ### Esempio 69 della dispensa
 
 ```math
+\large
 B=\begin{pmatrix}1&0&1\\-1&-1&2\\0&0&1\end{pmatrix}
 ```
 
 Conviene sviluppare lungo la terza riga: contiene due zeri, quindi basta un solo termine.
 
 ```math
+\large
 \det(B)=(-1)^{3+3}\cdot1\cdot
 \begin{vmatrix}1&0\\-1&-1\end{vmatrix}=-1.
 ```
@@ -170,6 +187,7 @@ Conseguenze immediate (Osservazioni 22 e 23, p. 111):
 Per una matrice quadrata $n\times n$:
 
 ```math
+\large
 \det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}.
 ```
 
@@ -189,6 +207,7 @@ Dato $Ax=b$ con $A$ quadrata:
 Nel secondo caso si usa Rouché–Capelli: il sistema è compatibile se e solo se
 
 ```math
+\large
 \operatorname{rg}(A)=\operatorname{rg}(A\mid b).
 ```
 
@@ -199,18 +218,21 @@ Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni
 In $\mathbb R^2$, dati due vettori $v,w$, l'area del parallelogramma da essi generato è
 
 ```math
+\large
 S=|\det(v,w)|.
 ```
 
 L'area del triangolo avente quei vettori come lati uscenti dallo stesso vertice è metà:
 
 ```math
+\large
 S_{\mathrm{triangolo}}=\frac12|\det(v,w)|.
 ```
 
 In $\mathbb R^3$, dati tre vettori $u,v,w$, il volume del parallelepipedo è
 
 ```math
+\large
 V=|\det(u,v,w)|.
 ```
 

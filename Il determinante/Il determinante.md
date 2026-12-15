@@ -1,6 +1,6 @@
 # Capitolo 5 — Il determinante
 
-**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 5.1–5.1.1, pp. 108–111 della dispensa; collegamenti ai §§ 5.2–5.3.  
+**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 5.1–5.1.2, pp. 108–111 della dispensa; collegamenti ai §§ 5.2–5.3.  
 **Ambito:** riepilogo degli argomenti studiati finora.
 
 ## 5.1 — Definizione e calcolo
@@ -181,6 +181,84 @@ Conseguenze immediate (Osservazioni 22 e 23, p. 111):
 
 - Una riga o colonna interamente nulla implica $\det(A)=0$, perché tutti i termini dello sviluppo sono nulli.
 - $\det(A^T)=\det(A)$, perché sviluppare lungo una colonna di $A$ equivale a sviluppare lungo la corrispondente riga di $A^T$.
+
+## 5.1.2 — Il teorema di Binet
+
+**Riferimento:** Teorema 5.1.2.1 e Corollario 1, p. 111 della dispensa.
+
+### Enunciato
+
+Siano $A,B\in M_n(\mathbb R)$ due matrici quadrate dello stesso ordine. Il determinante del prodotto righe per colonne coincide con il prodotto dei determinanti:
+
+```math
+\large
+\boxed{\det(AB)=\det(A)\cdot\det(B)}
+```
+
+Se conosciamo i determinanti delle due matrici, non occorre calcolare il prodotto $AB$ per determinarne il determinante.
+
+### Esempio
+
+```math
+\large
+A=\begin{pmatrix}2&1\\0&3\end{pmatrix}
+\qquad
+B=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+```
+
+Calcoliamo separatamente:
+
+```math
+\large
+\begin{aligned}
+\det(A)&=2\cdot3-1\cdot0=6\\
+\det(B)&=1\cdot4-2\cdot3=-2
+\end{aligned}
+```
+
+Applicando Binet:
+
+```math
+\large
+\det(AB)=6\cdot(-2)=\boxed{-12}
+```
+
+### Corollario 1 — Determinante della matrice inversa
+
+Se $A$ è invertibile, allora:
+
+```math
+\large
+\boxed{\det(A^{-1})=\frac{1}{\det(A)}}
+```
+
+Non occorre calcolare la matrice inversa per conoscerne il determinante. Ad esempio, se $\det(A)=6$, allora $\det(A^{-1})=\frac{1}{6}$.
+
+### Dimostrazione
+
+Per definizione di matrice inversa, $AA^{-1}=I_n$. Poiché il determinante della matrice identità è $1$, applicando il teorema di Binet otteniamo:
+
+```math
+\large
+\det(A)\det(A^{-1})=\det(AA^{-1})=\det(I_n)=1.
+```
+
+Essendo $A$ invertibile, $\det(A)\neq0$. Dividendo entrambi i membri per $\det(A)$:
+
+```math
+\large
+\boxed{\det(A^{-1})=\frac{1}{\det(A)}}
+```
+
+### Formule da ricordare
+
+Vedi anche il [formulario generale](../Formule%20da%20ricordare.md).
+
+| Operazione | Determinante |
+|---|---|
+| Prodotto di matrici | $\det(AB)=\det(A)\det(B)$ |
+| Matrice inversa | $\det(A^{-1})=\frac{1}{\det(A)}$ |
+| Matrice identità | $\det(I_n)=1$ |
 
 ## 5.2 — Determinante, rango e invertibilità
 

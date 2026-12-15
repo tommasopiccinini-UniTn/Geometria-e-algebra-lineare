@@ -937,6 +937,286 @@ Verifica:
 
 Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
+### 5.3.3 — Il prodotto vettoriale di vettori geometrici
+
+**Riferimento:** Definizioni 48–49, Osservazioni 25–28 ed Esempio 75, pp. 116–121 della dispensa.
+
+Nel [Capitolo 1](../Geometria%20nello%20spazio%20tridimensionale/Geometria%20nello%20spazio%20tridimensionale.md) abbiamo visto la somma, il prodotto per uno scalare e il prodotto scalare. Il prodotto scalare restituisce un **numero**; il prodotto vettoriale, dati due vettori di $V^3$, restituisce un **vettore** perpendicolare a entrambi.
+
+#### 1. Definizione 48
+
+Siano $\mathbf v,\mathbf w\in V^3$.
+
+- Se almeno uno dei due è il vettore nullo, $\mathbf v\times\mathbf w=\mathbf 0$.
+- Altrimenti $\mathbf u=\mathbf v\times\mathbf w$ è il vettore che ha:
+  - **modulo** $|\mathbf u|=|\mathbf v|\,|\mathbf w|\,\mathrm{sen}\,\theta$, dove $\theta\in[0,\pi]$ è l'angolo tra i due vettori applicati nello stesso punto;
+  - **direzione** ortogonale sia a $\mathbf v$ sia a $\mathbf w$;
+  - **verso** dato dalla regola della mano destra: dita lungo $\mathbf v$, piegate verso $\mathbf w$, il pollice indica $\mathbf v\times\mathbf w$.
+
+Se i vettori sono paralleli, $\theta=0$ oppure $\theta=\pi$, quindi $\mathrm{sen}\,\theta=0$:
+
+```math
+\large\boxed{\mathbf v\parallel\mathbf w\implies\mathbf v\times\mathbf w=\mathbf 0}
+```
+
+In particolare $\mathbf v\times\mathbf v=\mathbf 0$ per ogni vettore.
+
+#### 2. Osservazione 25 — Il modulo come area
+
+Se $\mathbf v,\mathbf w$ sono non nulli e non paralleli, il modulo del prodotto vettoriale è l'area del parallelogramma da essi individuato:
+
+```math
+\large\boxed{|\mathbf v\times\mathbf w|=\text{area del parallelogramma}}
+```
+
+<p align="center">
+  <img src="figure/prodotto-vettoriale.svg" alt="Parallelogramma generato da v e w e prodotto vettoriale ortogonale">
+</p>
+
+**Dimostrazione.** Prendiamo $\mathbf v$ come base del parallelogramma. L'altezza è il cateto opposto all'angolo $\theta$ nel triangolo rettangolo di ipotenusa $|\mathbf w|$, quindi $h=|\mathbf w|\,\mathrm{sen}\,\theta$. Pertanto:
+
+```math
+\large\text{area}=|\mathbf v|\cdot h=|\mathbf v|\,|\mathbf w|\,\mathrm{sen}\,\theta=|\mathbf v\times\mathbf w|.
+```
+
+#### 3. Proprietà
+
+Per ogni $\mathbf v,\mathbf w,\mathbf u\in V^3$ e $\lambda\in\mathbb R$:
+
+| Proprietà | Formula |
+|---|---|
+| Anticommutativa | $\mathbf v\times\mathbf w=-\,\mathbf w\times\mathbf v$ |
+| Omogeneità | $(\lambda\mathbf v)\times\mathbf w=\mathbf v\times(\lambda\mathbf w)=\lambda(\mathbf v\times\mathbf w)$ |
+| Distributiva a destra | $(\mathbf v+\mathbf w)\times\mathbf u=\mathbf v\times\mathbf u+\mathbf w\times\mathbf u$ |
+| Distributiva a sinistra | $\mathbf v\times(\mathbf w+\mathbf u)=\mathbf v\times\mathbf w+\mathbf v\times\mathbf u$ |
+
+**Attenzione:** il prodotto vettoriale **non è commutativo**: scambiando l'ordine il vettore cambia verso.
+
+#### 4. Prodotto vettoriale in coordinate
+
+Siano $\mathbf i,\mathbf j,\mathbf k$ i versori degli assi $x$, $y$, $z$ (vettori di modulo $1$). I loro prodotti si ricavano direttamente dalla definizione. Per esempio, per $\mathbf i\times\mathbf j$:
+
+- modulo: $1\cdot1\cdot\mathrm{sen}\,90°=1$;
+- direzione: perpendicolare all'asse $x$ e all'asse $y$, quindi l'asse $z$;
+- verso: dita lungo $x$, piegate verso $y$, il pollice va in su.
+
+```math
+\large \mathbf i\times\mathbf j=\mathbf k,\qquad \mathbf j\times\mathbf i=-\mathbf k\ \text{(anticommutativa)},\qquad \mathbf i\times\mathbf i=\mathbf 0\ \text{(paralleli)}.
+```
+
+Ripetendo il ragionamento si ottiene la tabella 5.2 della dispensa (riga $\times$ colonna):
+
+| $\times$ | $\mathbf i$ | $\mathbf j$ | $\mathbf k$ |
+|---|---|---|---|
+| $\mathbf i$ | $\mathbf 0$ | $\mathbf k$ | $-\mathbf j$ |
+| $\mathbf j$ | $-\mathbf k$ | $\mathbf 0$ | $\mathbf i$ |
+| $\mathbf k$ | $\mathbf j$ | $-\mathbf i$ | $\mathbf 0$ |
+
+Per ricordarla si scrivono i versori in cerchio, $\mathbf i\to\mathbf j\to\mathbf k\to\mathbf i$:
+
+🟢 Moltiplicando nel verso delle frecce si ottiene il terzo versore con segno $+$ (es. $\mathbf j\times\mathbf k=\mathbf i$).  
+🔴 Moltiplicando contro le frecce si ottiene con segno $-$ (es. $\mathbf k\times\mathbf j=-\mathbf i$).
+
+**Osservazione 26.** Scrivendo $\mathbf v=v_1\mathbf i+v_2\mathbf j+v_3\mathbf k$ e $\mathbf w=w_1\mathbf i+w_2\mathbf j+w_3\mathbf k$ e usando la distributività e la tabella:
+
+```math
+\large\boxed{\mathbf v\times\mathbf w=(v_2w_3-v_3w_2,\;v_3w_1-v_1w_3,\;v_1w_2-v_2w_1)}
+```
+
+Ogni componente è il determinante di una matrice 2×2. La formula si ricorda come un determinante "formale" 3×3, con i versori nella prima riga, sviluppato con Laplace lungo la prima riga (§ 5.1.1):
+
+```math
+\large
+\mathbf v\times\mathbf w=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\v_1&v_2&v_3\\w_1&w_2&w_3\end{pmatrix}
+```
+
+```math
+\large
+\begin{aligned}
+&=\color{green}{+}\,\mathbf i\begin{vmatrix}v_2&v_3\\w_2&w_3\end{vmatrix}
+\color{red}{-}\,\mathbf j\begin{vmatrix}v_1&v_3\\w_1&w_3\end{vmatrix}\\
+&\quad\color{green}{+}\,\mathbf k\begin{vmatrix}v_1&v_2\\w_1&w_2\end{vmatrix}.
+\end{aligned}
+```
+
+I segni seguono lo [schema dei segni](#511--teorema-di-laplace): **non dimenticare il segno meno davanti a $\mathbf j$.**
+
+#### 5. Area di un triangolo
+
+Dati tre punti non allineati $A,B,C$, il triangolo $ABC$ è metà del parallelogramma individuato da $\overrightarrow{AB}$ e $\overrightarrow{AC}$:
+
+```math
+\large\boxed{\mathrm{Area}(ABC)=\frac{|\overrightarrow{AB}\times\overrightarrow{AC}|}{2}}
+```
+
+#### 6. Esempio 75 della dispensa
+
+Dati $A=(1,0,1)$, $B=(3,1,1)$, $C=(1,1,2)$, calcoliamo l'area del triangolo $ABC$.
+
+```math
+\large
+\mathbf v=\overrightarrow{AB}=B-A=(2,1,0),\qquad
+\mathbf w=\overrightarrow{AC}=C-A=(0,1,1).
+```
+
+```math
+\large
+\overrightarrow{AB}\times\overrightarrow{AC}=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\2&1&0\\0&1&1\end{pmatrix}
+```
+
+##### 🟢 Componente lungo i
+
+Si eliminano la prima riga e la prima colonna.
+
+```math
+\large \color{green}{+}\,\mathbf i\begin{vmatrix}1&0\\1&1\end{vmatrix}=(1-0)\,\mathbf i=\mathbf i
+```
+
+##### 🔴 Componente lungo j
+
+Si eliminano la prima riga e la seconda colonna.
+
+```math
+\large \color{red}{-}\,\mathbf j\begin{vmatrix}2&0\\0&1\end{vmatrix}=-(2-0)\,\mathbf j=-2\mathbf j
+```
+
+##### 🟢 Componente lungo k
+
+Si eliminano la prima riga e la terza colonna.
+
+```math
+\large \color{green}{+}\,\mathbf k\begin{vmatrix}2&1\\0&1\end{vmatrix}=(2-0)\,\mathbf k=2\mathbf k
+```
+
+##### Risultato
+
+```math
+\large \overrightarrow{AB}\times\overrightarrow{AC}=\mathbf i-2\mathbf j+2\mathbf k=(1,-2,2)
+```
+
+```math
+\large |\overrightarrow{AB}\times\overrightarrow{AC}|=\sqrt{1+4+4}=3,
+\qquad \boxed{\mathrm{Area}(ABC)=\frac32}
+```
+
+Verifica: il risultato è ortogonale a entrambi i vettori di partenza.
+
+```math
+\large
+(1,-2,2)\cdot(2,1,0)=2-2+0=0,\qquad
+(1,-2,2)\cdot(0,1,1)=0-2+2=0.
+```
+
+#### 7. Definizione 49 — Il prodotto misto
+
+Dati $\mathbf v,\mathbf w,\mathbf u\in V^3$, il prodotto misto è lo **scalare**
+
+```math
+\large \mathbf v\cdot(\mathbf w\times\mathbf u).
+```
+
+Si calcola prima il prodotto vettoriale (un vettore), poi il prodotto scalare con $\mathbf v$ (un numero). L'ordine delle parentesi è obbligato: $(\mathbf v\cdot\mathbf w)\times\mathbf u$ non ha senso, perché $\mathbf v\cdot\mathbf w$ è un numero.
+
+#### 8. Osservazione 27 — Prodotto misto e determinante
+
+Con $\mathbf v=(v_1,v_2,v_3)$, $\mathbf w=(w_1,w_2,w_3)$, $\mathbf u=(u_1,u_2,u_3)$:
+
+```math
+\large\boxed{\mathbf v\cdot(\mathbf w\times\mathbf u)=\det\begin{pmatrix}v_1&v_2&v_3\\w_1&w_2&w_3\\u_1&u_2&u_3\end{pmatrix}}
+```
+
+I tre vettori vanno disposti **per righe**, nello stesso ordine in cui compaiono nel prodotto misto.
+
+**Dimostrazione.** Per l'Osservazione 26:
+
+```math
+\large \mathbf w\times\mathbf u=(w_2u_3-w_3u_2,\;w_3u_1-w_1u_3,\;w_1u_2-w_2u_1).
+```
+
+Facendo il prodotto scalare con $\mathbf v$:
+
+```math
+\large
+\begin{aligned}
+\mathbf v\cdot(\mathbf w\times\mathbf u)&=v_1(w_2u_3-w_3u_2)\\
+&\quad+v_2(w_3u_1-w_1u_3)\\
+&\quad+v_3(w_1u_2-w_2u_1).
+\end{aligned}
+```
+
+È esattamente lo sviluppo di Laplace lungo la prima riga della matrice dell'enunciato: il termine centrale è $-v_2(w_1u_3-w_3u_1)$, con il segno meno previsto dallo schema.
+
+Nota: nella dimostrazione della dispensa compare un refuso; il prodotto da calcolare è $\mathbf w\times\mathbf u$, non $\mathbf v\times\mathbf w$.
+
+**Conseguenza.**
+
+```math
+\large\boxed{\mathbf v\cdot(\mathbf w\times\mathbf u)=0\iff\mathbf v,\mathbf w,\mathbf u\text{ linearmente dipendenti}}
+```
+
+La matrice con i vettori per righe è la trasposta di quella con i vettori per colonne. Poiché $\det(A^T)=\det(A)$ (Osservazione 23), per il [Corollario 2](#521--determinante-e-basi-di-rn) il determinante è nullo se e solo se i tre vettori sono linearmente dipendenti.
+
+Geometricamente: tre vettori dipendenti sono **complanari**, cioè giacciono su uno stesso piano.
+
+#### 9. Osservazione 28 — Prodotto misto e volume
+
+Se $\mathbf v,\mathbf w,\mathbf u$ sono linearmente indipendenti, individuano un parallelepipedo il cui volume è
+
+```math
+\large\boxed{V=|\mathbf v\cdot(\mathbf w\times\mathbf u)|}
+```
+
+La dispensa scrive l'uguaglianza senza valore assoluto; in generale il prodotto misto può essere negativo (dipende dall'orientazione dei tre vettori), mentre il volume è sempre positivo.
+
+**Dimostrazione.** La base è il parallelogramma individuato da $\mathbf w$ e $\mathbf u$, di area $|\mathbf w\times\mathbf u|$ (Osservazione 25). Sia $\theta$ l'angolo tra $\mathbf v$ e $\mathbf w\times\mathbf u$, che è perpendicolare alla base. L'altezza è la proiezione di $\mathbf v$ su tale direzione, cioè $|\mathbf v|\,|\cos\theta|$. Quindi:
+
+```math
+\large V=|\mathbf w\times\mathbf u|\,|\mathbf v|\,|\cos\theta|=|\mathbf v\cdot(\mathbf w\times\mathbf u)|,
+```
+
+dove l'ultima uguaglianza segue dalla definizione di prodotto scalare.
+
+#### 10. Esempio numerico svolto
+
+Calcoliamo il volume del parallelepipedo individuato da
+
+```math
+\large \mathbf v=(1,0,1),\quad \mathbf w=(2,1,0),\quad \mathbf u=(0,1,1).
+```
+
+Disponiamo i vettori per righe e sviluppiamo lungo la prima riga:
+
+```math
+\large
+\begin{aligned}
+\det\begin{pmatrix}1&0&1\\2&1&0\\0&1&1\end{pmatrix}
+&=\color{green}{+1}(1-0)\color{red}{-0}(2-0)\color{green}{+1}(2-0)\\
+&=1-0+2=3.
+\end{aligned}
+```
+
+```math
+\large \boxed{V=|3|=3}
+```
+
+Controllo: $\mathbf w\times\mathbf u=(1,-2,2)$ è lo stesso vettore dell'Esempio 75, e $\mathbf v\cdot(1,-2,2)=1+0+2=3$. Poiché il risultato è diverso da zero, i tre vettori sono anche linearmente indipendenti.
+
+#### Formule da ricordare
+
+| Proprietà | Formula |
+|---|---|
+| Modulo | $\lvert\mathbf v\times\mathbf w\rvert=\lvert\mathbf v\rvert\,\lvert\mathbf w\rvert\,\mathrm{sen}\,\theta$ |
+| Vettori paralleli | $\mathbf v\times\mathbf w=\mathbf 0$ |
+| Anticommutatività | $\mathbf v\times\mathbf w=-\,\mathbf w\times\mathbf v$ |
+| In coordinate | $(v_2w_3-v_3w_2,\;v_3w_1-v_1w_3,\;v_1w_2-v_2w_1)$ |
+| Area del parallelogramma | $\lvert\mathbf v\times\mathbf w\rvert$ |
+| Area del triangolo $ABC$ | $\frac12\lvert\overrightarrow{AB}\times\overrightarrow{AC}\rvert$ |
+| Prodotto misto | $\mathbf v\cdot(\mathbf w\times\mathbf u)=\det(\text{righe }\mathbf v,\mathbf w,\mathbf u)$ |
+| Volume del parallelepipedo | $\lvert\mathbf v\cdot(\mathbf w\times\mathbf u)\rvert$ |
+| Vettori complanari | $\mathbf v\cdot(\mathbf w\times\mathbf u)=0$ |
+
+Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
+
 ### Significato geometrico
 
 In $\mathbb R^2$, dati due vettori $v,w$, l'area del parallelogramma da essi generato è

@@ -130,3 +130,35 @@ Se $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ e $ad-bc\neq0$:
 ```
 
 Riferimento: § 5.3.2, p. 115 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#532--calcolo-della-matrice-inversa).
+
+### 5.3.3 — Prodotto vettoriale e prodotto misto
+
+**Definizione 48 — Modulo del prodotto vettoriale** ($\theta$ angolo tra i vettori; direzione ortogonale a entrambi, verso con la regola della mano destra)
+
+```math
+\large\boxed{|\mathbf v\times\mathbf w|=|\mathbf v|\,|\mathbf w|\,\mathrm{sen}\,\theta}
+```
+
+**Osservazione 26 — Prodotto vettoriale in coordinate**
+
+```math
+\large\boxed{\mathbf v\times\mathbf w=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\v_1&v_2&v_3\\w_1&w_2&w_3\end{pmatrix}=(v_2w_3-v_3w_2,\;v_3w_1-v_1w_3,\;v_1w_2-v_2w_1)}
+```
+
+**Osservazione 27 — Prodotto misto** (vettori per righe)
+
+```math
+\large\boxed{\mathbf v\cdot(\mathbf w\times\mathbf u)=\det\begin{pmatrix}v_1&v_2&v_3\\w_1&w_2&w_3\\u_1&u_2&u_3\end{pmatrix}}
+```
+
+| Grandezza | Formula |
+|---|---|
+| Area del parallelogramma (Oss. 25) | $\lvert\mathbf v\times\mathbf w\rvert$ |
+| Area del triangolo $ABC$ | $\frac12\lvert\overrightarrow{AB}\times\overrightarrow{AC}\rvert$ |
+| Volume del parallelepipedo (Oss. 28) | $\lvert\mathbf v\cdot(\mathbf w\times\mathbf u)\rvert$ |
+| Vettori paralleli | $\mathbf v\times\mathbf w=\mathbf 0$ |
+| Vettori complanari (dipendenti) | $\mathbf v\cdot(\mathbf w\times\mathbf u)=0$ |
+
+Il prodotto vettoriale è anticommutativo: $\mathbf v\times\mathbf w=-\,\mathbf w\times\mathbf v$.
+
+Riferimento: § 5.3.3, pp. 116–121 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#533--il-prodotto-vettoriale-di-vettori-geometrici).

@@ -30,8 +30,8 @@ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
 Si sottrae il prodotto della diagonale secondaria da quello della diagonale principale.
 
 ```math
-\begin{pmatrix}\color{green}{a}&\color{red}{b}\\
-\color{red}{c}&\color{green}{d}\end{pmatrix}
+\begin{pmatrix}\colorbox{#DCFCE7}{$\color{#166534}{\strut\;a\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;b\;}$}\\
+\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;c\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;d\;}$}\end{pmatrix}
 \qquad
 \det(A)=\color{green}{ad}-\color{red}{bc}
 ```
@@ -79,9 +79,9 @@ Schema dei segni:
 
 ```math
 \begin{pmatrix}
-\color{green}{+}&\color{red}{-}&\color{green}{+}\\
-\color{red}{-}&\color{green}{+}&\color{red}{-}\\
-\color{green}{+}&\color{red}{-}&\color{green}{+}
+\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}\\
+\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}\\
+\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}
 \end{pmatrix}
 ```
 
@@ -106,13 +106,13 @@ A=\begin{pmatrix}2&1&0\\1&3&2\\0&1&2\end{pmatrix}
 
 🟢 **Primo elemento: +2**
 
-Si elimina la prima riga e la prima colonna. In verde l'elemento scelto e il minore corrispondente; in grigio gli elementi esclusi.
+Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'elemento scelto e le celle del minore corrispondente; in grigio gli elementi esclusi. Nei passaggi con segno negativo lo sfondo è rosso.
 
 ```math
 \begin{pmatrix}
-\color{green}{2}&\color{gray}{1}&\color{gray}{0}\\
-\color{gray}{1}&\color{green}{3}&\color{green}{2}\\
-\color{gray}{0}&\color{green}{1}&\color{green}{2}
+\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}&\color{gray}{1}&\color{gray}{0}\\
+\color{gray}{1}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;3\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}\\
+\color{gray}{0}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}
 \end{pmatrix}
 \qquad
 \color{green}{+2}\begin{vmatrix}3&2\\1&2\end{vmatrix}
@@ -125,9 +125,9 @@ Si elimina la prima riga e la seconda colonna.
 
 ```math
 \begin{pmatrix}
-\color{gray}{2}&\color{red}{1}&\color{gray}{0}\\
-\color{red}{1}&\color{gray}{3}&\color{red}{2}\\
-\color{red}{0}&\color{gray}{1}&\color{red}{2}
+\color{gray}{2}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;1\;}$}&\color{gray}{0}\\
+\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;1\;}$}&\color{gray}{3}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;2\;}$}\\
+\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;0\;}$}&\color{gray}{1}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;2\;}$}
 \end{pmatrix}
 \qquad
 \color{red}{-1}\begin{vmatrix}1&2\\0&2\end{vmatrix}
@@ -140,9 +140,9 @@ Si elimina la prima riga e la terza colonna. Poiché il coefficiente è zero, il
 
 ```math
 \begin{pmatrix}
-\color{gray}{2}&\color{gray}{1}&\color{green}{0}\\
-\color{green}{1}&\color{green}{3}&\color{gray}{2}\\
-\color{green}{0}&\color{green}{1}&\color{gray}{2}
+\color{gray}{2}&\color{gray}{1}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;0\;}$}\\
+\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;3\;}$}&\color{gray}{2}\\
+\colorbox{#DCFCE7}{$\color{#166534}{\strut\;0\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\color{gray}{2}
 \end{pmatrix}
 \qquad
 \color{green}{+0}\begin{vmatrix}1&3\\0&1\end{vmatrix}=0

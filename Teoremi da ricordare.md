@@ -10,21 +10,21 @@ Per $A,B$ matrici quadrate dello stesso ordine $n$:
 
 **Prodotto di matrici**
 
-$$
+```math
 \large \boxed{\det(AB)=\det(A)\det(B)}
-$$
+```
 
 **Determinante della matrice inversa** (solo se $A$ è invertibile)
 
-$$
+```math
 \large \boxed{\det(A^{-1})=\frac{1}{\det(A)}}
-$$
+```
 
 **Determinante della matrice identità**
 
-$$
+```math
 \large \boxed{\det(I_n)=1}
-$$
+```
 
 Per la spiegazione, gli esempi e la dimostrazione: [Capitolo 5 — Il determinante](Il%20determinante/Il%20determinante.md#512--il-teorema-di-binet).
 
@@ -43,9 +43,9 @@ Per una matrice quadrata $A$, le operazioni elementari producono una matrice $B$
 
 Se $A'$ è triangolare superiore, ottenuta soltanto con scambi di righe e somme di multipli di altre righe, e $s$ è il numero di scambi:
 
-$$
+```math
 \large\boxed{\det(A)=(-1)^s\det(A')=(-1)^s\prod_{i=1}^{n}a'_{ii}}
-$$
+```
 
 La produttoria indica il prodotto degli elementi della diagonale principale di $A'$. Il segno è positivo per un numero pari di scambi, negativo per un numero dispari.
 
@@ -55,9 +55,9 @@ Riferimento: § 5.1.3, p. 112 della dispensa. [Spiegazione ed esempi](Il%20deter
 
 Per ogni matrice quadrata $A\in M_n(\mathbb R)$:
 
-$$
+```math
 \large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
-$$
+```
 
 Se $\det(A)=0$, il rango è minore di $n$ e la matrice non è invertibile. Il determinante nullo non fornisce il rango esatto.
 
@@ -65,9 +65,9 @@ Se $\det(A)=0$, il rango è minore di $n$ e la matrice non è invertibile. Il de
 
 Dati esattamente $n$ vettori $v_1,\ldots,v_n\in\mathbb R^n$, sia $A=[v_1\mid\cdots\mid v_n]$ la matrice che li contiene per colonne.
 
-$$
+```math
 \large\boxed{\{v_1,\ldots,v_n\}\text{ base di }\mathbb R^n\iff\det(A)\neq0}
-$$
+```
 
 | Proprietà | Condizione equivalente |
 |---|---|
@@ -83,9 +83,9 @@ Riferimento: §§ 5.2–5.2.1, p. 113 della dispensa. [Dimostrazione ed esempi](
 
 Dato un sistema lineare quadrato $Ax=b$ di ordine $n$, con $\det(A)\neq0$, il sistema ammette un'unica soluzione. Sia $A_j(b)$ la matrice ottenuta sostituendo la colonna $j$ di $A$ con il vettore dei termini noti $b$.
 
-$$
+```math
 \large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}\qquad j=1,\ldots,n.
-$$
+```
 
 | Proprietà | Formula |
 |---|---|
@@ -101,15 +101,15 @@ Riferimento: § 5.3.1, pp. 114–115 della dispensa. [Dimostrazione ed esempio s
 
 **Determinante di ordine uno**
 
-$$
+```math
 \large\boxed{\det([u])=u}
-$$
+```
 
 **Definizione 47 — Cofattore**
 
-$$
+```math
 \large\boxed{a'_{ij}=(-1)^{i+j}\det(A_{ij})}
-$$
+```
 
 $A_{ij}$ si ottiene eliminando la riga $i$ e la colonna $j$. Per una matrice 2×2 il minore è il numero rimasto. La matrice dei cofattori è $A'=[a'_{ij}]$.
 
@@ -117,16 +117,16 @@ $A_{ij}$ si ottiene eliminando la riga $i$ e la colonna $j$. Per una matrice 2×
 
 Se $A$ è quadrata e invertibile, con matrice dei cofattori $A'$:
 
-$$
+```math
 \large\boxed{A^{-1}=\frac{1}{\det(A)}(A')^T}
-$$
+```
 
 **Formula per matrici 2×2**
 
 Se $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ e $ad-bc\neq0$:
 
-$$
+```math
 \large\boxed{A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
-$$
+```
 
 Riferimento: § 5.3.2, p. 115 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#532--calcolo-della-matrice-inversa).

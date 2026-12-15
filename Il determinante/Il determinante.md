@@ -425,16 +425,148 @@ Il metodo di Gauss è generalmente più efficiente di Laplace per matrici di ord
 
 ## 5.2 — Determinante, rango e invertibilità
 
-Per una matrice quadrata $n\times n$:
+**Riferimento:** Proposizione 18, p. 113 della dispensa.
 
-```math
+Per ogni matrice quadrata $A\in M_n(\mathbb R)$ le seguenti condizioni sono equivalenti:
+
+$$
+\large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
+$$
+
+Conoscendo una sola delle tre condizioni, sappiamo che anche le altre due sono verificate.
+
+### Dimostrazione
+
+L'equivalenza tra rango massimo e invertibilità è già stata dimostrata nei capitoli precedenti.
+
+Riduciamo $A$ a una matrice a scalini $A'$ mediante operazioni elementari. La Proposizione 17 garantisce che ogni operazione lascia invariato il determinante oppure lo moltiplica per uno scalare non nullo. Di conseguenza:
+
+$$
+\large\det(A)\neq0\iff\det(A')\neq0.
+$$
+
+La matrice quadrata a scalini $A'$ è triangolare superiore. Il suo determinante è il prodotto dei coefficienti sulla diagonale principale:
+
+$$
+\large\det(A')=\prod_{i=1}^{n}a'_{ii}.
+$$
+
+Questo prodotto è diverso da zero se e solo se tutti gli elementi diagonali sono non nulli, ossia se $A'$ possiede $n$ pivot. Poiché le operazioni elementari conservano il rango:
+
+$$
+\large\det(A')\neq0\iff\operatorname{rg}(A')=n\iff\operatorname{rg}(A)=n.
+$$
+
+Si ottiene così l'equivalenza richiesta.
+
+### Esempi illustrativi
+
+**Tre pivot: rango massimo.**
+
+$$
+\large A'=\begin{pmatrix}
+\color{green}{2}&4&1\\
+0&\color{green}{3}&5\\
+0&0&\color{green}{4}
+\end{pmatrix}
+$$
+
+$$
+\large\det(A')=2\cdot3\cdot4=24\neq0.
+$$
+
+Il rango è 3 e la matrice originale è invertibile.
+
+**Due pivot: rango non massimo.**
+
+$$
+\large A'=\begin{pmatrix}
+\color{green}{2}&4&1\\
+0&\color{green}{3}&5\\
+0&0&\color{red}{0}
+\end{pmatrix}
+$$
+
+$$
+\large\det(A')=2\cdot3\cdot0=0.
+$$
+
+Il rango è 2 e la matrice originale non è invertibile.
+
+**Attenzione:** se $\det(A)=0$, sappiamo soltanto che il rango è minore di $n$. Per determinare il rango esatto occorrono ulteriori calcoli.
+
+## 5.2.1 — Determinante e basi di R^n
+
+**Riferimento:** Corollario 2 ed Esempio 71, p. 113 della dispensa.
+
+Una base è un sistema di generatori linearmente indipendenti. Dati esattamente $n$ vettori $v_1,\ldots,v_n\in\mathbb R^n$, disponiamoli per colonne:
+
+$$
+\large A=[v_1\mid\cdots\mid v_n].
+$$
+
+Il rango di $A$ è massimo se e solo se i vettori costituiscono una base di $\mathbb R^n$. Applicando la Proposizione 18 otteniamo il Corollario 2:
+
+$$
+\large\boxed{\{v_1,\ldots,v_n\}\text{ base di }\mathbb R^n\iff\det(A)\neq0}
+$$
+
+### Interpretazione geometrica
+
+In $\mathbb R^2$, due vettori linearmente indipendenti generano tutto il piano e hanno determinante non nullo. Due vettori non nulli proporzionali generano soltanto una retta e hanno determinante nullo (se entrambi sono nulli, generano soltanto lo zero).
+
+### Esempio 71 della dispensa
+
+Dati
+
+$$
+\large v_1=(1,1,3),\quad v_2=(2,1,7),\quad v_3=(2,3,6-k),
+$$
+
+determiniamo per quali valori di $k\in\mathbb R$ costituiscono una base di $\mathbb R^3$.
+
+Costruiamo la matrice disponendo i vettori per colonne:
+
+$$
+\large A=\begin{pmatrix}
+\color{green}{1}&\color{blue}{2}&\color{orange}{2}\\
+\color{green}{1}&\color{blue}{1}&\color{orange}{3}\\
+\color{green}{3}&\color{blue}{7}&\color{orange}{6-k}
+\end{pmatrix}.
+$$
+
+Sviluppiamo con Laplace lungo la prima riga:
+
+$$
 \large
-\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}.
-```
+\begin{aligned}
+\det(A)&=1((6-k)-3\cdot7)\\
+&\quad-2((6-k)-3\cdot3)+2(7-3)\\
+&=(-15-k)-2(-3-k)+8\\
+&=-15-k+6+2k+8\\
+&=k-1.
+\end{aligned}
+$$
 
-Se il determinante è nullo, la matrice non è invertibile e il rango è minore di $n$. Il determinante nullo non permette da solo di conoscere il rango esatto.
+Affinché i vettori costituiscano una base imponiamo:
 
-Se le colonne sono $n$ vettori di $\mathbb R^n$, il determinante non nullo equivale alla loro indipendenza lineare e al fatto che costituiscano una base di $\mathbb R^n$.
+$$
+\large k-1\neq0\iff\boxed{k\neq1}.
+$$
+
+Per $k=1$ sono linearmente dipendenti e non costituiscono una base.
+
+### Teoremi da ricordare
+
+| Proprietà (matrice quadrata di ordine $n$) | Condizione equivalente |
+|---|---|
+| Rango massimo | $\det(A)\neq0$ |
+| Matrice invertibile | $\det(A)\neq0$ |
+| $n$ colonne linearmente indipendenti | $\det(A)\neq0$ |
+| Colonne che costituiscono una base di $\mathbb R^n$ | $\det(A)\neq0$ |
+| Colonne linearmente dipendenti | $\det(A)=0$ |
+
+Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
 ## 5.3 — Applicazioni
 

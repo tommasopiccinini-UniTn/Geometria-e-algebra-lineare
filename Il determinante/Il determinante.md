@@ -429,9 +429,9 @@ Il metodo di Gauss è generalmente più efficiente di Laplace per matrici di ord
 
 Per ogni matrice quadrata $A\in M_n(\mathbb R)$ le seguenti condizioni sono equivalenti:
 
-$$
+```math
 \large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
-$$
+```
 
 Conoscendo una sola delle tre condizioni, sappiamo che anche le altre due sono verificate.
 
@@ -441,21 +441,21 @@ L'equivalenza tra rango massimo e invertibilità è già stata dimostrata nei ca
 
 Riduciamo $A$ a una matrice a scalini $A'$ mediante operazioni elementari. La Proposizione 17 garantisce che ogni operazione lascia invariato il determinante oppure lo moltiplica per uno scalare non nullo. Di conseguenza:
 
-$$
+```math
 \large\det(A)\neq0\iff\det(A')\neq0.
-$$
+```
 
 La matrice quadrata a scalini $A'$ è triangolare superiore. Il suo determinante è il prodotto dei coefficienti sulla diagonale principale:
 
-$$
+```math
 \large\det(A')=\prod_{i=1}^{n}a'_{ii}.
-$$
+```
 
 Questo prodotto è diverso da zero se e solo se tutti gli elementi diagonali sono non nulli, ossia se $A'$ possiede $n$ pivot. Poiché le operazioni elementari conservano il rango:
 
-$$
+```math
 \large\det(A')\neq0\iff\operatorname{rg}(A')=n\iff\operatorname{rg}(A)=n.
-$$
+```
 
 Si ottiene così l'equivalenza richiesta.
 
@@ -463,33 +463,33 @@ Si ottiene così l'equivalenza richiesta.
 
 **Tre pivot: rango massimo.**
 
-$$
+```math
 \large A'=\begin{pmatrix}
 \color{green}{2}&4&1\\
 0&\color{green}{3}&5\\
 0&0&\color{green}{4}
 \end{pmatrix}
-$$
+```
 
-$$
+```math
 \large\det(A')=2\cdot3\cdot4=24\neq0.
-$$
+```
 
 Il rango è 3 e la matrice originale è invertibile.
 
 **Due pivot: rango non massimo.**
 
-$$
+```math
 \large A'=\begin{pmatrix}
 \color{green}{2}&4&1\\
 0&\color{green}{3}&5\\
 0&0&\color{red}{0}
 \end{pmatrix}
-$$
+```
 
-$$
+```math
 \large\det(A')=2\cdot3\cdot0=0.
-$$
+```
 
 Il rango è 2 e la matrice originale non è invertibile.
 
@@ -501,15 +501,15 @@ Il rango è 2 e la matrice originale non è invertibile.
 
 Una base è un sistema di generatori linearmente indipendenti. Dati esattamente $n$ vettori $v_1,\ldots,v_n\in\mathbb R^n$, disponiamoli per colonne:
 
-$$
+```math
 \large A=[v_1\mid\cdots\mid v_n].
-$$
+```
 
 Il rango di $A$ è massimo se e solo se i vettori costituiscono una base di $\mathbb R^n$. Applicando la Proposizione 18 otteniamo il Corollario 2:
 
-$$
+```math
 \large\boxed{\{v_1,\ldots,v_n\}\text{ base di }\mathbb R^n\iff\det(A)\neq0}
-$$
+```
 
 ### Interpretazione geometrica
 
@@ -519,25 +519,25 @@ In $\mathbb R^2$, due vettori linearmente indipendenti generano tutto il piano e
 
 Dati
 
-$$
+```math
 \large v_1=(1,1,3),\quad v_2=(2,1,7),\quad v_3=(2,3,6-k),
-$$
+```
 
 determiniamo per quali valori di $k\in\mathbb R$ costituiscono una base di $\mathbb R^3$.
 
 Costruiamo la matrice disponendo i vettori per colonne:
 
-$$
+```math
 \large A=\begin{pmatrix}
 \color{green}{1}&\color{blue}{2}&\color{orange}{2}\\
 \color{green}{1}&\color{blue}{1}&\color{orange}{3}\\
 \color{green}{3}&\color{blue}{7}&\color{orange}{6-k}
 \end{pmatrix}.
-$$
+```
 
 Sviluppiamo con Laplace lungo la prima riga:
 
-$$
+```math
 \large
 \begin{aligned}
 \det(A)&=1((6-k)-3\cdot7)\\
@@ -546,13 +546,13 @@ $$
 &=-15-k+6+2k+8\\
 &=k-1.
 \end{aligned}
-$$
+```
 
 Affinché i vettori costituiscano una base imponiamo:
 
-$$
+```math
 \large k-1\neq0\iff\boxed{k\neq1}.
-$$
+```
 
 Per $k=1$ sono linearmente dipendenti e non costituiscono una base.
 
@@ -594,9 +594,9 @@ Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni
 
 Dato un sistema lineare quadrato $Ax=b$ di ordine $n$, se $\det(A)\neq0$ il sistema ammette un'unica soluzione. Indicando con $A_j(b)$ la matrice ottenuta sostituendo la colonna $j$ di $A$ con la colonna dei termini noti $b$, si ha:
 
-$$
+```math
 \large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}\qquad j=1,\ldots,n.
-$$
+```
 
 #### Procedimento
 
@@ -609,23 +609,23 @@ Il denominatore è sempre lo stesso: cambia solamente il numeratore. Non si calc
 
 #### Esempio 72 della dispensa
 
-$$
+```math
 \large
 \begin{cases}
 x+y+z=3\\
 3x-2z=-5\\
 2x+y-z=0
 \end{cases}
-$$
+```
 
-$$
+```math
 \large A=\begin{pmatrix}1&1&1\\3&0&-2\\2&1&-1\end{pmatrix},
 \qquad b=\begin{pmatrix}3\\-5\\0\end{pmatrix}
-$$
+```
 
 **Passaggio 1 — Determinante della matrice originale**
 
-$$
+```math
 \large
 \begin{aligned}
 \det(A)&=1(0\cdot(-1)-(-2)\cdot1)\\
@@ -633,7 +633,7 @@ $$
 &\quad+1(3\cdot1-0\cdot2)\\
 &=2-1+3=\boxed{4}.
 \end{aligned}
-$$
+```
 
 Poiché il determinante è diverso da zero, possiamo applicare Cramer.
 
@@ -641,106 +641,106 @@ Poiché il determinante è diverso da zero, possiamo applicare Cramer.
 
 Sostituiamo la prima colonna (coefficienti di $x$) con il vettore dei termini noti, evidenziato in verde.
 
-$$
+```math
 \large A_1(b)=\begin{pmatrix}
 \color{green}{3}&1&1\\
 \color{green}{-5}&0&-2\\
 \color{green}{0}&1&-1
 \end{pmatrix}
-$$
+```
 
 Sviluppiamo con Laplace sulla prima riga.
 
 Primo elemento:
 
-$$
+```math
 \large +3\begin{vmatrix}0&-2\\1&-1\end{vmatrix}
 =3(0+2)=6
-$$
+```
 
 Secondo elemento:
 
-$$
+```math
 \large -1\begin{vmatrix}-5&-2\\0&-1\end{vmatrix}
 =-1(5-0)=-5
-$$
+```
 
 Terzo elemento:
 
-$$
+```math
 \large +1\begin{vmatrix}-5&0\\0&1\end{vmatrix}
 =1(-5-0)=-5
-$$
+```
 
-$$
+```math
 \large \det(A_1(b))=6-5-5=-4,
 \qquad \boxed{x=\frac{-4}{4}=-1}.
-$$
+```
 
 **Passaggio 3 — Calcolo di y**
 
 Sostituiamo la seconda colonna.
 
-$$
+```math
 \large A_2(b)=\begin{pmatrix}
 1&\color{green}{3}&1\\
 3&\color{green}{-5}&-2\\
 2&\color{green}{0}&-1
 \end{pmatrix}
-$$
+```
 
-$$
+```math
 \large
 \begin{aligned}
 \det(A_2(b))&=1(5-0)-3(-3+4)+1(0+10)\\
 &=5-3+10=12.
 \end{aligned}
-$$
+```
 
-$$
+```math
 \large\boxed{y=\frac{12}{4}=3}
-$$
+```
 
 **Passaggio 4 — Calcolo di z**
 
 Sostituiamo la terza colonna.
 
-$$
+```math
 \large A_3(b)=\begin{pmatrix}
 1&1&\color{green}{3}\\
 3&0&\color{green}{-5}\\
 2&1&\color{green}{0}
 \end{pmatrix}
-$$
+```
 
-$$
+```math
 \large
 \begin{aligned}
 \det(A_3(b))&=1(0+5)-1(0+10)+3(3-0)\\
 &=5-10+9=4.
 \end{aligned}
-$$
+```
 
-$$
+```math
 \large\boxed{z=\frac44=1}
-$$
+```
 
 **Soluzione finale**
 
-$$
+```math
 \large\boxed{(x,y,z)=(-1,3,1)}
-$$
+```
 
 Verifica nel sistema originale:
 
-$$
+```math
 \large
 \begin{cases}
 -1+3+1=3\\
 3(-1)-2(1)=-5\\
 2(-1)+3-1=0
 \end{cases}
-$$
+```
 
 #### Dimostrazione del teorema
 
@@ -748,28 +748,28 @@ Sia $x$ l'unica soluzione di $Ax=b$ (esiste perché $A$ è invertibile). Indichi
 
 Sviluppando lungo tale colonna, tutti i termini eccetto quello in posizione $(j,j)$ si annullano, e si ottiene:
 
-$$
+```math
 \large \det(I_j(x))=x_j.
-$$
+```
 
 Moltiplicando $A$ per $I_j(x)$, tutte le colonne di $A$ rimangono inalterate tranne la colonna $j$, che diventa $Ax=b$. Pertanto:
 
-$$
+```math
 \large AI_j(x)=A_j(b).
-$$
+```
 
 Per il teorema di Binet:
 
-$$
+```math
 \large
 \det(A_j(b))=\det(AI_j(x))=\det(A)\det(I_j(x))=\det(A)x_j.
-$$
+```
 
 Poiché $\det(A)\neq0$, dividiamo entrambi i membri per $\det(A)$:
 
-$$
+```math
 \large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}.
-$$
+```
 
 #### Teoremi da ricordare
 
@@ -791,9 +791,9 @@ Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
 Sia $A=[a_{ij}]$ una matrice quadrata di ordine $n\geq2$. Il cofattore dell'elemento $a_{ij}$ è:
 
-$$
+```math
 \large\boxed{a'_{ij}=(-1)^{i+j}\det(A_{ij})}
-$$
+```
 
 Qui $A_{ij}$ è la sottomatrice ottenuta eliminando la riga $i$ e la colonna $j$. Il fattore $(-1)^{i+j}$ determina il segno. Il procedimento è quello dello sviluppo di Laplace, ma **senza moltiplicare per l'elemento selezionato**.
 
@@ -803,20 +803,20 @@ Qui $A_{ij}$ è la sottomatrice ottenuta eliminando la riga $i$ e la colonna $j$
 
 Per esempio, data la matrice
 
-$$
+```math
 \large A=\begin{pmatrix}2&1&3\\1&2&0\\0&1&2\end{pmatrix},
-$$
+```
 
 per calcolare $a'_{12}$ eliminiamo la prima riga e la seconda colonna:
 
-$$
+```math
 \large A_{12}=\begin{pmatrix}1&0\\0&2\end{pmatrix}.
-$$
+```
 
-$$
+```math
 \large a'_{12}=(-1)^{1+2}\begin{vmatrix}1&0\\0&2\end{vmatrix}
 =-1(1\cdot2-0\cdot0)=\boxed{-2}.
-$$
+```
 
 Ripetendo il procedimento per ogni posizione si ottiene la matrice dei cofattori $A'=[a'_{ij}]$.
 
@@ -824,9 +824,9 @@ Ripetendo il procedimento per ogni posizione si ottiene la matrice dei cofattori
 
 Il determinante di una matrice di ordine uno coincide con il suo unico elemento:
 
-$$
+```math
 \large\det([u])=u,\qquad \det([5])=5.
-$$
+```
 
 Questa è la base della definizione ricorsiva del determinante. Pertanto, nel calcolo dei cofattori di una matrice 2×2, dopo aver eliminato una riga e una colonna rimane un solo numero: basta applicargli il segno del cofattore. Non occorre moltiplicare diagonali.
 
@@ -837,9 +837,9 @@ Questa è la base della definizione ricorsiva del determinante. Pertanto, nel ca
 
 Sia $A$ una matrice quadrata invertibile e $A'$ la sua matrice dei cofattori. Allora:
 
-$$
+```math
 \large\boxed{A^{-1}=\frac{1}{\det(A)}(A')^T}
-$$
+```
 
 Il metodo è applicabile soltanto se $\det(A)\neq0$.
 
@@ -852,13 +852,13 @@ Il metodo è applicabile soltanto se $\det(A)\neq0$.
 
 #### 4. Inversa di una matrice 2×2 (Esempio 73)
 
-$$
+```math
 \large A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad \det(A)=ad-bc.
-$$
+```
 
 Calcoliamo i quattro cofattori:
 
-$$
+```math
 \large
 \begin{aligned}
 a'_{11}&=(-1)^2d=d\\
@@ -866,33 +866,33 @@ a'_{12}&=(-1)^3c=-c\\
 a'_{21}&=(-1)^3b=-b\\
 a'_{22}&=(-1)^4a=a.
 \end{aligned}
-$$
+```
 
 La matrice dei cofattori e la sua trasposta sono:
 
-$$
+```math
 \large A'=\begin{pmatrix}d&-c\\-b&a\end{pmatrix},
 \qquad (A')^T=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
-$$
+```
 
 Dividendo per il determinante:
 
-$$
+```math
 \large\boxed{A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
-$$
+```
 
 Scorciatoia per le matrici 2×2 invertibili: scambiare gli elementi della diagonale principale, cambiare il segno degli elementi della diagonale secondaria e dividere tutto per il determinante.
 
 #### 5. Esempio numerico svolto
 
-$$
+```math
 \large A=\begin{pmatrix}3&2\\1&4\end{pmatrix},
 \qquad \det(A)=3\cdot4-2\cdot1=10.
-$$
+```
 
 Calcoliamo i cofattori. Il numero colorato è quello che rimane dopo aver eliminato la riga e la colonna corrispondenti.
 
-$$
+```math
 \large
 \begin{aligned}
 a'_{11}&=(-1)^{1+1}\cdot\color{green}{4}=4\\
@@ -900,31 +900,31 @@ a'_{12}&=(-1)^{1+2}\cdot\color{red}{1}=-1\\
 a'_{21}&=(-1)^{2+1}\cdot\color{red}{2}=-2\\
 a'_{22}&=(-1)^{2+2}\cdot\color{green}{3}=3.
 \end{aligned}
-$$
+```
 
 Matrice dei cofattori:
 
-$$
+```math
 \large A'=\begin{pmatrix}4&-1\\-2&3\end{pmatrix}.
-$$
+```
 
 Trasposta:
 
-$$
+```math
 \large (A')^T=\begin{pmatrix}4&-2\\-1&3\end{pmatrix}.
-$$
+```
 
 Dividiamo per 10:
 
-$$
+```math
 \large\boxed{A^{-1}=\begin{pmatrix}\frac25&-\frac15\\-\frac1{10}&\frac3{10}\end{pmatrix}}
-$$
+```
 
 Verifica:
 
-$$
+```math
 \large AA^{-1}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
-$$
+```
 
 #### Formule da ricordare
 

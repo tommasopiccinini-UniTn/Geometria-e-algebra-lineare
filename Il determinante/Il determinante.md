@@ -29,7 +29,9 @@ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
 
 Si sottrae il prodotto della diagonale secondaria da quello della diagonale principale.
 
-![Diagonali evidenziate](figure/diagonali.svg)
+<p align="center">
+  <img src="figure/diagonali.svg" alt="Diagonali evidenziate">
+</p>
 
 ```math
 \det(A)=\color{green}{ad}-\color{red}{bc}
@@ -76,7 +78,9 @@ Analogamente, lungo la riga $i$ fissata:
 
 Schema dei segni:
 
-![Schema dei segni](figure/segni.svg)
+<p align="center">
+  <img src="figure/segni.svg" alt="Schema dei segni">
+</p>
 
 ### Sviluppo lungo la prima riga di una matrice 3×3
 
@@ -101,7 +105,9 @@ A=\begin{pmatrix}2&1&0\\1&3&2\\0&1&2\end{pmatrix}
 
 Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'elemento scelto e le celle del minore corrispondente; in grigio gli elementi esclusi. Nei passaggi con segno negativo lo sfondo è rosso.
 
-![Celle evidenziate del passaggio 1](figure/laplace-1.svg)
+<p align="center">
+  <img src="figure/laplace-1.svg" alt="Celle evidenziate del passaggio 1">
+</p>
 
 ```math
 \color{green}{+2}\begin{vmatrix}3&2\\1&2\end{vmatrix}
@@ -112,7 +118,9 @@ Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'element
 
 Si elimina la prima riga e la seconda colonna.
 
-![Celle evidenziate del passaggio 2](figure/laplace-2.svg)
+<p align="center">
+  <img src="figure/laplace-2.svg" alt="Celle evidenziate del passaggio 2">
+</p>
 
 ```math
 \color{red}{-1}\begin{vmatrix}1&2\\0&2\end{vmatrix}
@@ -123,7 +131,9 @@ Si elimina la prima riga e la seconda colonna.
 
 Si elimina la prima riga e la terza colonna. Poiché il coefficiente è zero, il contributo è nullo.
 
-![Celle evidenziate del passaggio 3](figure/laplace-3.svg)
+<p align="center">
+  <img src="figure/laplace-3.svg" alt="Celle evidenziate del passaggio 3">
+</p>
 
 ```math
 \color{green}{+0}\begin{vmatrix}1&3\\0&1\end{vmatrix}=0

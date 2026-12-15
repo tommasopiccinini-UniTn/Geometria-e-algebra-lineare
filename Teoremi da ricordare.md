@@ -50,3 +50,31 @@ $$
 La produttoria indica il prodotto degli elementi della diagonale principale di $A'$. Il segno è positivo per un numero pari di scambi, negativo per un numero dispari.
 
 Riferimento: § 5.1.3, p. 112 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#513--determinante-e-operazioni-elementari).
+
+### 5.2 — Determinante e rango (Proposizione 18)
+
+Per ogni matrice quadrata $A\in M_n(\mathbb R)$:
+
+$$
+\large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
+$$
+
+Se $\det(A)=0$, il rango è minore di $n$ e la matrice non è invertibile. Il determinante nullo non fornisce il rango esatto.
+
+### 5.2.1 — Determinante e basi di R^n (Corollario 2)
+
+Dati esattamente $n$ vettori $v_1,\ldots,v_n\in\mathbb R^n$, sia $A=[v_1\mid\cdots\mid v_n]$ la matrice che li contiene per colonne.
+
+$$
+\large\boxed{\{v_1,\ldots,v_n\}\text{ base di }\mathbb R^n\iff\det(A)\neq0}
+$$
+
+| Proprietà | Condizione equivalente |
+|---|---|
+| Rango massimo | $\det(A)\neq0$ |
+| Invertibilità | $\det(A)\neq0$ |
+| Indipendenza lineare delle $n$ colonne | $\det(A)\neq0$ |
+| Base di $\mathbb R^n$ | $\det(A)\neq0$ |
+| Dipendenza lineare delle $n$ colonne | $\det(A)=0$ |
+
+Riferimento: §§ 5.2–5.2.1, p. 113 della dispensa. [Dimostrazione ed esempi](Il%20determinante/Il%20determinante.md#52--determinante-rango-e-invertibilità).

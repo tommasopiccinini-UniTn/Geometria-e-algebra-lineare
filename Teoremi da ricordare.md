@@ -78,3 +78,21 @@ $$
 | Dipendenza lineare delle $n$ colonne | $\det(A)=0$ |
 
 Riferimento: §§ 5.2–5.2.1, p. 113 della dispensa. [Dimostrazione ed esempi](Il%20determinante/Il%20determinante.md#52--determinante-rango-e-invertibilità).
+
+### 5.3.1 — Teorema di Cramer (Teorema 5.3.1.1)
+
+Dato un sistema lineare quadrato $Ax=b$ di ordine $n$, con $\det(A)\neq0$, il sistema ammette un'unica soluzione. Sia $A_j(b)$ la matrice ottenuta sostituendo la colonna $j$ di $A$ con il vettore dei termini noti $b$.
+
+$$
+\large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}\qquad j=1,\ldots,n.
+$$
+
+| Proprietà | Formula |
+|---|---|
+| Condizione di applicabilità (sistema quadrato) | $\det(A)\neq0$ |
+| Prima incognita | $x_1=\frac{\det(A_1(b))}{\det(A)}$ |
+| Generica incognita | $x_j=\frac{\det(A_j(b))}{\det(A)}$ |
+
+Se $\det(A)=0$, Cramer non è applicabile: si utilizza Rouché–Capelli per stabilire la compatibilità del sistema.
+
+Riferimento: § 5.3.1, pp. 114–115 della dispensa. [Dimostrazione ed esempio svolto](Il%20determinante/Il%20determinante.md#531--determinante-e-sistemi-lineari-teorema-di-cramer).

@@ -29,10 +29,9 @@ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
 
 Si sottrae il prodotto della diagonale secondaria da quello della diagonale principale.
 
+![Diagonali evidenziate](figure/diagonali.svg)
+
 ```math
-\begin{pmatrix}\colorbox{#DCFCE7}{$\color{#166534}{\strut\;a\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;b\;}$}\\
-\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;c\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;d\;}$}\end{pmatrix}
-\qquad
 \det(A)=\color{green}{ad}-\color{red}{bc}
 ```
 
@@ -77,13 +76,7 @@ Analogamente, lungo la riga $i$ fissata:
 
 Schema dei segni:
 
-```math
-\begin{pmatrix}
-\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}\\
-\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}\\
-\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;-\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;+\;}$}
-\end{pmatrix}
-```
+![Schema dei segni](figure/segni.svg)
 
 ### Sviluppo lungo la prima riga di una matrice 3×3
 
@@ -108,13 +101,9 @@ A=\begin{pmatrix}2&1&0\\1&3&2\\0&1&2\end{pmatrix}
 
 Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'elemento scelto e le celle del minore corrispondente; in grigio gli elementi esclusi. Nei passaggi con segno negativo lo sfondo è rosso.
 
+![Celle evidenziate del passaggio 1](figure/laplace-1.svg)
+
 ```math
-\begin{pmatrix}
-\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}&\color{gray}{1}&\color{gray}{0}\\
-\color{gray}{1}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;3\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}\\
-\color{gray}{0}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;2\;}$}
-\end{pmatrix}
-\qquad
 \color{green}{+2}\begin{vmatrix}3&2\\1&2\end{vmatrix}
 =2(6-2)=8
 ```
@@ -123,13 +112,9 @@ Si elimina la prima riga e la prima colonna. Lo sfondo verde evidenzia l'element
 
 Si elimina la prima riga e la seconda colonna.
 
+![Celle evidenziate del passaggio 2](figure/laplace-2.svg)
+
 ```math
-\begin{pmatrix}
-\color{gray}{2}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;1\;}$}&\color{gray}{0}\\
-\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;1\;}$}&\color{gray}{3}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;2\;}$}\\
-\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;0\;}$}&\color{gray}{1}&\colorbox{#FEE2E2}{$\color{#991B1B}{\strut\;2\;}$}
-\end{pmatrix}
-\qquad
 \color{red}{-1}\begin{vmatrix}1&2\\0&2\end{vmatrix}
 =-1(2-0)=-2
 ```
@@ -138,13 +123,9 @@ Si elimina la prima riga e la seconda colonna.
 
 Si elimina la prima riga e la terza colonna. Poiché il coefficiente è zero, il contributo è nullo.
 
+![Celle evidenziate del passaggio 3](figure/laplace-3.svg)
+
 ```math
-\begin{pmatrix}
-\color{gray}{2}&\color{gray}{1}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;0\;}$}\\
-\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;3\;}$}&\color{gray}{2}\\
-\colorbox{#DCFCE7}{$\color{#166534}{\strut\;0\;}$}&\colorbox{#DCFCE7}{$\color{#166534}{\strut\;1\;}$}&\color{gray}{2}
-\end{pmatrix}
-\qquad
 \color{green}{+0}\begin{vmatrix}1&3\\0&1\end{vmatrix}=0
 ```
 

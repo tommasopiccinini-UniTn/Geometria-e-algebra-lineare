@@ -594,9 +594,9 @@ Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni
 
 Dato un sistema lineare quadrato $Ax=b$ di ordine $n$, se $\det(A)\neq0$ il sistema ammette un'unica soluzione. Indicando con $A_j(b)$ la matrice ottenuta sostituendo la colonna $j$ di $A$ con la colonna dei termini noti $b$, si ha:
 
-$
+$$
 \large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}\qquad j=1,\ldots,n.
-$
+$$
 
 #### Procedimento
 
@@ -609,23 +609,23 @@ Il denominatore è sempre lo stesso: cambia solamente il numeratore. Non si calc
 
 #### Esempio 72 della dispensa
 
-$
+$$
 \large
 \begin{cases}
 x+y+z=3\\
 3x-2z=-5\\
 2x+y-z=0
 \end{cases}
-$
+$$
 
-$
+$$
 \large A=\begin{pmatrix}1&1&1\\3&0&-2\\2&1&-1\end{pmatrix},
 \qquad b=\begin{pmatrix}3\\-5\\0\end{pmatrix}
-$
+$$
 
 **Passaggio 1 — Determinante della matrice originale**
 
-$
+$$
 \large
 \begin{aligned}
 \det(A)&=1(0\cdot(-1)-(-2)\cdot1)\\
@@ -633,7 +633,7 @@ $
 &\quad+1(3\cdot1-0\cdot2)\\
 &=2-1+3=\boxed{4}.
 \end{aligned}
-$
+$$
 
 Poiché il determinante è diverso da zero, possiamo applicare Cramer.
 
@@ -641,106 +641,106 @@ Poiché il determinante è diverso da zero, possiamo applicare Cramer.
 
 Sostituiamo la prima colonna (coefficienti di $x$) con il vettore dei termini noti, evidenziato in verde.
 
-$
+$$
 \large A_1(b)=\begin{pmatrix}
 \color{green}{3}&1&1\\
 \color{green}{-5}&0&-2\\
 \color{green}{0}&1&-1
 \end{pmatrix}
-$
+$$
 
 Sviluppiamo con Laplace sulla prima riga.
 
 Primo elemento:
 
-$
+$$
 \large +3\begin{vmatrix}0&-2\\1&-1\end{vmatrix}
 =3(0+2)=6
-$
+$$
 
 Secondo elemento:
 
-$
+$$
 \large -1\begin{vmatrix}-5&-2\\0&-1\end{vmatrix}
 =-1(5-0)=-5
-$
+$$
 
 Terzo elemento:
 
-$
+$$
 \large +1\begin{vmatrix}-5&0\\0&1\end{vmatrix}
 =1(-5-0)=-5
-$
+$$
 
-$
+$$
 \large \det(A_1(b))=6-5-5=-4,
 \qquad \boxed{x=\frac{-4}{4}=-1}.
-$
+$$
 
 **Passaggio 3 — Calcolo di y**
 
 Sostituiamo la seconda colonna.
 
-$
+$$
 \large A_2(b)=\begin{pmatrix}
 1&\color{green}{3}&1\\
 3&\color{green}{-5}&-2\\
 2&\color{green}{0}&-1
 \end{pmatrix}
-$
+$$
 
-$
+$$
 \large
 \begin{aligned}
 \det(A_2(b))&=1(5-0)-3(-3+4)+1(0+10)\\
 &=5-3+10=12.
 \end{aligned}
-$
+$$
 
-$
+$$
 \large\boxed{y=\frac{12}{4}=3}
-$
+$$
 
 **Passaggio 4 — Calcolo di z**
 
 Sostituiamo la terza colonna.
 
-$
+$$
 \large A_3(b)=\begin{pmatrix}
 1&1&\color{green}{3}\\
 3&0&\color{green}{-5}\\
 2&1&\color{green}{0}
 \end{pmatrix}
-$
+$$
 
-$
+$$
 \large
 \begin{aligned}
 \det(A_3(b))&=1(0+5)-1(0+10)+3(3-0)\\
 &=5-10+9=4.
 \end{aligned}
-$
+$$
 
-$
+$$
 \large\boxed{z=\frac44=1}
-$
+$$
 
 **Soluzione finale**
 
-$
+$$
 \large\boxed{(x,y,z)=(-1,3,1)}
-$
+$$
 
 Verifica nel sistema originale:
 
-$
+$$
 \large
 \begin{cases}
 -1+3+1=3\\
 3(-1)-2(1)=-5\\
 2(-1)+3-1=0
 \end{cases}
-$
+$$
 
 #### Dimostrazione del teorema
 
@@ -748,28 +748,28 @@ Sia $x$ l'unica soluzione di $Ax=b$ (esiste perché $A$ è invertibile). Indichi
 
 Sviluppando lungo tale colonna, tutti i termini eccetto quello in posizione $(j,j)$ si annullano, e si ottiene:
 
-$
+$$
 \large \det(I_j(x))=x_j.
-$
+$$
 
 Moltiplicando $A$ per $I_j(x)$, tutte le colonne di $A$ rimangono inalterate tranne la colonna $j$, che diventa $Ax=b$. Pertanto:
 
-$
+$$
 \large AI_j(x)=A_j(b).
-$
+$$
 
 Per il teorema di Binet:
 
-$
+$$
 \large
 \det(A_j(b))=\det(AI_j(x))=\det(A)\det(I_j(x))=\det(A)x_j.
-$
+$$
 
 Poiché $\det(A)\neq0$, dividiamo entrambi i membri per $\det(A)$:
 
-$
+$$
 \large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}.
-$
+$$
 
 #### Teoremi da ricordare
 
@@ -780,6 +780,160 @@ $
 | Generica incognita | $x_j=\frac{\det(A_j(b))}{\det(A)}$ |
 
 Cramer è particolarmente utile per calcolare una singola incognita. Se $\det(A)=0$, la regola non è applicabile e occorre studiare la compatibilità mediante Rouché–Capelli e Gauss.
+
+Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
+
+### 5.3.2 — Calcolo della matrice inversa
+
+**Riferimento:** Definizione 47, Proposizione 19 ed Esempio 73, p. 115 della dispensa.
+
+#### 1. Cofattore e matrice dei cofattori
+
+Sia $A=[a_{ij}]$ una matrice quadrata di ordine $n\geq2$. Il cofattore dell'elemento $a_{ij}$ è:
+
+$$
+\large\boxed{a'_{ij}=(-1)^{i+j}\det(A_{ij})}
+$$
+
+Qui $A_{ij}$ è la sottomatrice ottenuta eliminando la riga $i$ e la colonna $j$. Il fattore $(-1)^{i+j}$ determina il segno. Il procedimento è quello dello sviluppo di Laplace, ma **senza moltiplicare per l'elemento selezionato**.
+
+<p align="center">
+  <img src="figure/segni.svg" alt="Schema alternato dei segni dei cofattori">
+</p>
+
+Per esempio, data la matrice
+
+$$
+\large A=\begin{pmatrix}2&1&3\\1&2&0\\0&1&2\end{pmatrix},
+$$
+
+per calcolare $a'_{12}$ eliminiamo la prima riga e la seconda colonna:
+
+$$
+\large A_{12}=\begin{pmatrix}1&0\\0&2\end{pmatrix}.
+$$
+
+$$
+\large a'_{12}=(-1)^{1+2}\begin{vmatrix}1&0\\0&2\end{vmatrix}
+=-1(1\cdot2-0\cdot0)=\boxed{-2}.
+$$
+
+Ripetendo il procedimento per ogni posizione si ottiene la matrice dei cofattori $A'=[a'_{ij}]$.
+
+#### 2. Determinante di una matrice 1×1
+
+Il determinante di una matrice di ordine uno coincide con il suo unico elemento:
+
+$$
+\large\det([u])=u,\qquad \det([5])=5.
+$$
+
+Questa è la base della definizione ricorsiva del determinante. Pertanto, nel calcolo dei cofattori di una matrice 2×2, dopo aver eliminato una riga e una colonna rimane un solo numero: basta applicargli il segno del cofattore. Non occorre moltiplicare diagonali.
+
+- Matrice 3×3: ogni cofattore richiede un determinante 2×2.
+- Matrice 2×2: ogni cofattore richiede un determinante 1×1.
+
+#### 3. Proposizione 19 — Inversa mediante i cofattori
+
+Sia $A$ una matrice quadrata invertibile e $A'$ la sua matrice dei cofattori. Allora:
+
+$$
+\large\boxed{A^{-1}=\frac{1}{\det(A)}(A')^T}
+$$
+
+Il metodo è applicabile soltanto se $\det(A)\neq0$.
+
+1. Calcolare il determinante della matrice originale.
+2. Calcolare tutti i cofattori e costruire $A'$.
+3. Trasporre $A'$, scambiando righe e colonne.
+4. Dividere ogni elemento della trasposta per il determinante di $A$.
+
+**Non dimenticare la trasposizione:** in generale la matrice dei cofattori non coincide con la sua trasposta.
+
+#### 4. Inversa di una matrice 2×2 (Esempio 73)
+
+$$
+\large A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad \det(A)=ad-bc.
+$$
+
+Calcoliamo i quattro cofattori:
+
+$$
+\large
+\begin{aligned}
+a'_{11}&=(-1)^2d=d\\
+a'_{12}&=(-1)^3c=-c\\
+a'_{21}&=(-1)^3b=-b\\
+a'_{22}&=(-1)^4a=a.
+\end{aligned}
+$$
+
+La matrice dei cofattori e la sua trasposta sono:
+
+$$
+\large A'=\begin{pmatrix}d&-c\\-b&a\end{pmatrix},
+\qquad (A')^T=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+$$
+
+Dividendo per il determinante:
+
+$$
+\large\boxed{A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
+$$
+
+Scorciatoia per le matrici 2×2 invertibili: scambiare gli elementi della diagonale principale, cambiare il segno degli elementi della diagonale secondaria e dividere tutto per il determinante.
+
+#### 5. Esempio numerico svolto
+
+$$
+\large A=\begin{pmatrix}3&2\\1&4\end{pmatrix},
+\qquad \det(A)=3\cdot4-2\cdot1=10.
+$$
+
+Calcoliamo i cofattori. Il numero colorato è quello che rimane dopo aver eliminato la riga e la colonna corrispondenti.
+
+$$
+\large
+\begin{aligned}
+a'_{11}&=(-1)^{1+1}\cdot\color{green}{4}=4\\
+a'_{12}&=(-1)^{1+2}\cdot\color{red}{1}=-1\\
+a'_{21}&=(-1)^{2+1}\cdot\color{red}{2}=-2\\
+a'_{22}&=(-1)^{2+2}\cdot\color{green}{3}=3.
+\end{aligned}
+$$
+
+Matrice dei cofattori:
+
+$$
+\large A'=\begin{pmatrix}4&-1\\-2&3\end{pmatrix}.
+$$
+
+Trasposta:
+
+$$
+\large (A')^T=\begin{pmatrix}4&-2\\-1&3\end{pmatrix}.
+$$
+
+Dividiamo per 10:
+
+$$
+\large\boxed{A^{-1}=\begin{pmatrix}\frac25&-\frac15\\-\frac1{10}&\frac3{10}\end{pmatrix}}
+$$
+
+Verifica:
+
+$$
+\large AA^{-1}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+$$
+
+#### Formule da ricordare
+
+| Proprietà | Formula |
+|---|---|
+| Determinante di ordine uno | $\det([u])=u$ |
+| Cofattore | $a'_{ij}=(-1)^{i+j}\det(A_{ij})$ |
+| Matrice inversa | $A^{-1}=\frac{1}{\det(A)}(A')^T$ |
+| Condizione di applicabilità | $\det(A)\neq0$ |
 
 Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 

@@ -1071,11 +1071,11 @@ In blu la riga di $\overrightarrow{AB}$, in arancione quella di $\overrightarrow
 
 ##### 🟢 Componente lungo i
 
-Si eliminano la prima riga e la prima colonna (in grigio gli elementi esclusi).
+Si eliminano la prima riga e la prima colonna. Lo sfondo verde evidenzia il versore scelto e le celle del minore corrispondente; in grigio gli elementi esclusi. Nei passaggi con segno negativo lo sfondo è rosso.
 
-```math
-\large \begin{pmatrix}\color{green}{\mathbf i}&\color{gray}{\mathbf j}&\color{gray}{\mathbf k}\\\color{gray}{2}&\color{blue}{1}&\color{blue}{0}\\\color{gray}{0}&\color{orange}{1}&\color{orange}{1}\end{pmatrix}
-```
+<p align="center">
+  <img src="figure/prodotto-vettoriale-1.svg" alt="Celle evidenziate della componente 1">
+</p>
 
 ```math
 \large \color{green}{+}\,\mathbf i\begin{vmatrix}\color{blue}{1}&\color{blue}{0}\\\color{orange}{1}&\color{orange}{1}\end{vmatrix}=(1\cdot1-0\cdot1)\,\mathbf i=\mathbf i
@@ -1085,9 +1085,9 @@ Si eliminano la prima riga e la prima colonna (in grigio gli elementi esclusi).
 
 Si eliminano la prima riga e la seconda colonna.
 
-```math
-\large \begin{pmatrix}\color{gray}{\mathbf i}&\color{red}{\mathbf j}&\color{gray}{\mathbf k}\\\color{blue}{2}&\color{gray}{1}&\color{blue}{0}\\\color{orange}{0}&\color{gray}{1}&\color{orange}{1}\end{pmatrix}
-```
+<p align="center">
+  <img src="figure/prodotto-vettoriale-2.svg" alt="Celle evidenziate della componente 2">
+</p>
 
 ```math
 \large \color{red}{-}\,\mathbf j\begin{vmatrix}\color{blue}{2}&\color{blue}{0}\\\color{orange}{0}&\color{orange}{1}\end{vmatrix}=-(2\cdot1-0\cdot0)\,\mathbf j=-2\mathbf j
@@ -1097,9 +1097,9 @@ Si eliminano la prima riga e la seconda colonna.
 
 Si eliminano la prima riga e la terza colonna.
 
-```math
-\large \begin{pmatrix}\color{gray}{\mathbf i}&\color{gray}{\mathbf j}&\color{green}{\mathbf k}\\\color{blue}{2}&\color{blue}{1}&\color{gray}{0}\\\color{orange}{0}&\color{orange}{1}&\color{gray}{1}\end{pmatrix}
-```
+<p align="center">
+  <img src="figure/prodotto-vettoriale-3.svg" alt="Celle evidenziate della componente 3">
+</p>
 
 ```math
 \large \color{green}{+}\,\mathbf k\begin{vmatrix}\color{blue}{2}&\color{blue}{1}\\\color{orange}{0}&\color{orange}{1}\end{vmatrix}=(2\cdot1-1\cdot0)\,\mathbf k=2\mathbf k
@@ -1207,16 +1207,44 @@ Disponiamo i vettori per righe (blu, arancione, viola):
 \large \det\begin{pmatrix}\color{blue}{1}&\color{blue}{0}&\color{blue}{1}\\\color{orange}{2}&\color{orange}{1}&\color{orange}{0}\\\color{purple}{0}&\color{purple}{1}&\color{purple}{1}\end{pmatrix}
 ```
 
-Sviluppiamo lungo la prima riga. Per ogni elemento blu si eliminano la sua riga e la sua colonna:
+Sviluppiamo lungo la prima riga. Per ogni elemento della prima riga si eliminano la sua riga e la sua colonna.
+
+##### 🟢 Primo elemento: +1
+
+<p align="center">
+  <img src="figure/prodotto-misto-1.svg" alt="Celle evidenziate del passaggio 1">
+</p>
 
 ```math
-\large
-\begin{aligned}
-&\color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{1}&\color{orange}{0}\\\color{purple}{1}&\color{purple}{1}\end{vmatrix}
-\color{red}{-}\color{blue}{0}\begin{vmatrix}\color{orange}{2}&\color{orange}{0}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}
-\color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{2}&\color{orange}{1}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}\\
-&=1(1-0)-0(2-0)+1(2-0)=1-0+2=3.
-\end{aligned}
+\large \color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{1}&\color{orange}{0}\\\color{purple}{1}&\color{purple}{1}\end{vmatrix}=1(1\cdot1-0\cdot1)=1
+```
+
+##### 🔴 Secondo elemento: −0
+
+<p align="center">
+  <img src="figure/prodotto-misto-2.svg" alt="Celle evidenziate del passaggio 2">
+</p>
+
+```math
+\large \color{red}{-}\color{blue}{0}\begin{vmatrix}\color{orange}{2}&\color{orange}{0}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}=0
+```
+
+Il coefficiente è zero, quindi il contributo è nullo.
+
+##### 🟢 Terzo elemento: +1
+
+<p align="center">
+  <img src="figure/prodotto-misto-3.svg" alt="Celle evidenziate del passaggio 3">
+</p>
+
+```math
+\large \color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{2}&\color{orange}{1}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}=1(2\cdot1-1\cdot0)=2
+```
+
+##### Risultato
+
+```math
+\large \det=\color{green}{1}\color{red}{-0}\color{green}{+2}=3
 ```
 
 ```math

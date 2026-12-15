@@ -430,7 +430,7 @@ Il metodo di Gauss è generalmente più efficiente di Laplace per matrici di ord
 Per ogni matrice quadrata $A\in M_n(\mathbb R)$ le seguenti condizioni sono equivalenti:
 
 ```math
-\large\boxed{\det(A)\neq0\iff\operatorname{rg}(A)=n\iff A\text{ invertibile}}
+\large\boxed{\det(A)\neq0\iff\mathrm{rg}(A)=n\iff A\text{ invertibile}}
 ```
 
 Conoscendo una sola delle tre condizioni, sappiamo che anche le altre due sono verificate.
@@ -454,7 +454,7 @@ La matrice quadrata a scalini $A'$ è triangolare superiore. Il suo determinante
 Questo prodotto è diverso da zero se e solo se tutti gli elementi diagonali sono non nulli, ossia se $A'$ possiede $n$ pivot. Poiché le operazioni elementari conservano il rango:
 
 ```math
-\large\det(A')\neq0\iff\operatorname{rg}(A')=n\iff\operatorname{rg}(A)=n.
+\large\det(A')\neq0\iff\mathrm{rg}(A')=n\iff\mathrm{rg}(A)=n.
 ```
 
 Si ottiene così l'equivalenza richiesta.
@@ -581,10 +581,10 @@ Nel secondo caso si usa Rouché–Capelli: il sistema è compatibile se e solo s
 
 ```math
 \large
-\operatorname{rg}(A)=\operatorname{rg}(A\mid b).
+\mathrm{rg}(A)=\mathrm{rg}(A\mid b).
 ```
 
-Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni dipendono da $n-\operatorname{rg}(A)$ parametri liberi.
+Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni dipendono da $n-\mathrm{rg}(A)$ parametri liberi.
 
 ### 5.3.1 — Determinante e sistemi lineari: teorema di Cramer
 

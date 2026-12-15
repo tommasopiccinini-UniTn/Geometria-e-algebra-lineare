@@ -96,3 +96,37 @@ $$
 Se $\det(A)=0$, Cramer non è applicabile: si utilizza Rouché–Capelli per stabilire la compatibilità del sistema.
 
 Riferimento: § 5.3.1, pp. 114–115 della dispensa. [Dimostrazione ed esempio svolto](Il%20determinante/Il%20determinante.md#531--determinante-e-sistemi-lineari-teorema-di-cramer).
+
+### 5.3.2 — Cofattori e calcolo della matrice inversa
+
+**Determinante di ordine uno**
+
+$$
+\large\boxed{\det([u])=u}
+$$
+
+**Definizione 47 — Cofattore**
+
+$$
+\large\boxed{a'_{ij}=(-1)^{i+j}\det(A_{ij})}
+$$
+
+$A_{ij}$ si ottiene eliminando la riga $i$ e la colonna $j$. Per una matrice 2×2 il minore è il numero rimasto. La matrice dei cofattori è $A'=[a'_{ij}]$.
+
+**Proposizione 19 — Inversa mediante i cofattori**
+
+Se $A$ è quadrata e invertibile, con matrice dei cofattori $A'$:
+
+$$
+\large\boxed{A^{-1}=\frac{1}{\det(A)}(A')^T}
+$$
+
+**Formula per matrici 2×2**
+
+Se $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ e $ad-bc\neq0$:
+
+$$
+\large\boxed{A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}}
+$$
+
+Riferimento: § 5.3.2, p. 115 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#532--calcolo-della-matrice-inversa).

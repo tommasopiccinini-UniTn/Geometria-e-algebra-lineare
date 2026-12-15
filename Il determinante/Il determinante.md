@@ -570,7 +570,7 @@ Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
 ## 5.3 — Applicazioni
 
-### Sistemi lineari
+### Sistemi lineari — Richiamo
 
 Dato $Ax=b$ con $A$ quadrata:
 
@@ -585,6 +585,203 @@ Nel secondo caso si usa Rouché–Capelli: il sistema è compatibile se e solo s
 ```
 
 Se i ranghi coincidono e sono inferiori al numero $n$ di incognite, le soluzioni dipendono da $n-\operatorname{rg}(A)$ parametri liberi.
+
+### 5.3.1 — Determinante e sistemi lineari: teorema di Cramer
+
+**Riferimento:** Teorema 5.3.1.1 ed Esempio 72, pp. 114–115 della dispensa.
+
+#### Enunciato
+
+Dato un sistema lineare quadrato $Ax=b$ di ordine $n$, se $\det(A)\neq0$ il sistema ammette un'unica soluzione. Indicando con $A_j(b)$ la matrice ottenuta sostituendo la colonna $j$ di $A$ con la colonna dei termini noti $b$, si ha:
+
+$
+\large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}\qquad j=1,\ldots,n.
+$
+
+#### Procedimento
+
+1. Calcolare il determinante della matrice originale $A$.
+2. Verificare che sia diverso da zero.
+3. Per ogni incognita $x_j$, sostituire la colonna corrispondente con $b$, lasciando inalterate tutte le altre colonne.
+4. Calcolare il determinante della matrice modificata e dividerlo per $\det(A)$.
+
+Il denominatore è sempre lo stesso: cambia solamente il numeratore. Non si calcola il determinante dell'incognita, ma quello della matrice modificata.
+
+#### Esempio 72 della dispensa
+
+$
+\large
+\begin{cases}
+x+y+z=3\\
+3x-2z=-5\\
+2x+y-z=0
+\end{cases}
+$
+
+$
+\large A=\begin{pmatrix}1&1&1\\3&0&-2\\2&1&-1\end{pmatrix},
+\qquad b=\begin{pmatrix}3\\-5\\0\end{pmatrix}
+$
+
+**Passaggio 1 — Determinante della matrice originale**
+
+$
+\large
+\begin{aligned}
+\det(A)&=1(0\cdot(-1)-(-2)\cdot1)\\
+&\quad-1(3\cdot(-1)-(-2)\cdot2)\\
+&\quad+1(3\cdot1-0\cdot2)\\
+&=2-1+3=\boxed{4}.
+\end{aligned}
+$
+
+Poiché il determinante è diverso da zero, possiamo applicare Cramer.
+
+**Passaggio 2 — Calcolo di x**
+
+Sostituiamo la prima colonna (coefficienti di $x$) con il vettore dei termini noti, evidenziato in verde.
+
+$
+\large A_1(b)=\begin{pmatrix}
+\color{green}{3}&1&1\\
+\color{green}{-5}&0&-2\\
+\color{green}{0}&1&-1
+\end{pmatrix}
+$
+
+Sviluppiamo con Laplace sulla prima riga.
+
+Primo elemento:
+
+$
+\large +3\begin{vmatrix}0&-2\\1&-1\end{vmatrix}
+=3(0+2)=6
+$
+
+Secondo elemento:
+
+$
+\large -1\begin{vmatrix}-5&-2\\0&-1\end{vmatrix}
+=-1(5-0)=-5
+$
+
+Terzo elemento:
+
+$
+\large +1\begin{vmatrix}-5&0\\0&1\end{vmatrix}
+=1(-5-0)=-5
+$
+
+$
+\large \det(A_1(b))=6-5-5=-4,
+\qquad \boxed{x=\frac{-4}{4}=-1}.
+$
+
+**Passaggio 3 — Calcolo di y**
+
+Sostituiamo la seconda colonna.
+
+$
+\large A_2(b)=\begin{pmatrix}
+1&\color{green}{3}&1\\
+3&\color{green}{-5}&-2\\
+2&\color{green}{0}&-1
+\end{pmatrix}
+$
+
+$
+\large
+\begin{aligned}
+\det(A_2(b))&=1(5-0)-3(-3+4)+1(0+10)\\
+&=5-3+10=12.
+\end{aligned}
+$
+
+$
+\large\boxed{y=\frac{12}{4}=3}
+$
+
+**Passaggio 4 — Calcolo di z**
+
+Sostituiamo la terza colonna.
+
+$
+\large A_3(b)=\begin{pmatrix}
+1&1&\color{green}{3}\\
+3&0&\color{green}{-5}\\
+2&1&\color{green}{0}
+\end{pmatrix}
+$
+
+$
+\large
+\begin{aligned}
+\det(A_3(b))&=1(0+5)-1(0+10)+3(3-0)\\
+&=5-10+9=4.
+\end{aligned}
+$
+
+$
+\large\boxed{z=\frac44=1}
+$
+
+**Soluzione finale**
+
+$
+\large\boxed{(x,y,z)=(-1,3,1)}
+$
+
+Verifica nel sistema originale:
+
+$
+\large
+\begin{cases}
+-1+3+1=3\\
+3(-1)-2(1)=-5\\
+2(-1)+3-1=0
+\end{cases}
+$
+
+#### Dimostrazione del teorema
+
+Sia $x$ l'unica soluzione di $Ax=b$ (esiste perché $A$ è invertibile). Indichiamo con $I_j(x)$ la matrice identità nella quale la colonna $j$ è sostituita dal vettore $x$.
+
+Sviluppando lungo tale colonna, tutti i termini eccetto quello in posizione $(j,j)$ si annullano, e si ottiene:
+
+$
+\large \det(I_j(x))=x_j.
+$
+
+Moltiplicando $A$ per $I_j(x)$, tutte le colonne di $A$ rimangono inalterate tranne la colonna $j$, che diventa $Ax=b$. Pertanto:
+
+$
+\large AI_j(x)=A_j(b).
+$
+
+Per il teorema di Binet:
+
+$
+\large
+\det(A_j(b))=\det(AI_j(x))=\det(A)\det(I_j(x))=\det(A)x_j.
+$
+
+Poiché $\det(A)\neq0$, dividiamo entrambi i membri per $\det(A)$:
+
+$
+\large\boxed{x_j=\frac{\det(A_j(b))}{\det(A)}}.
+$
+
+#### Teoremi da ricordare
+
+| Proprietà | Formula |
+|---|---|
+| Condizione di applicabilità (sistema quadrato) | $\det(A)\neq0$ |
+| Prima incognita | $x_1=\frac{\det(A_1(b))}{\det(A)}$ |
+| Generica incognita | $x_j=\frac{\det(A_j(b))}{\det(A)}$ |
+
+Cramer è particolarmente utile per calcolare una singola incognita. Se $\det(A)=0$, la regola non è applicabile e occorre studiare la compatibilità mediante Rouché–Capelli e Gauss.
+
+Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
 ### Significato geometrico
 

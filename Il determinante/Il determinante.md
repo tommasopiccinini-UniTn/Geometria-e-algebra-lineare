@@ -1023,21 +1023,24 @@ Per ricordarla si scrivono i versori in cerchio, $\mathbf i\to\mathbf j\to\mathb
 \large\boxed{\mathbf v\times\mathbf w=(v_2w_3-v_3w_2,\;v_3w_1-v_1w_3,\;v_1w_2-v_2w_1)}
 ```
 
-Ogni componente è il determinante di una matrice 2×2. La formula si ricorda come un determinante "formale" 3×3, con i versori nella prima riga, sviluppato con Laplace lungo la prima riga (§ 5.1.1):
+Ogni componente è il determinante di una matrice 2×2. La formula si ricorda come un determinante "formale" 3×3, con i versori nella prima riga, sviluppato con Laplace lungo la prima riga (§ 5.1.1). In blu le coordinate di $\mathbf v$, in arancione quelle di $\mathbf w$:
 
 ```math
 \large
-\mathbf v\times\mathbf w=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\v_1&v_2&v_3\\w_1&w_2&w_3\end{pmatrix}
+\mathbf v\times\mathbf w=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\\color{blue}{v_1}&\color{blue}{v_2}&\color{blue}{v_3}\\\color{orange}{w_1}&\color{orange}{w_2}&\color{orange}{w_3}\end{pmatrix}
 ```
 
 ```math
 \large
 \begin{aligned}
-&=\color{green}{+}\,\mathbf i\begin{vmatrix}v_2&v_3\\w_2&w_3\end{vmatrix}
-\color{red}{-}\,\mathbf j\begin{vmatrix}v_1&v_3\\w_1&w_3\end{vmatrix}\\
-&\quad\color{green}{+}\,\mathbf k\begin{vmatrix}v_1&v_2\\w_1&w_2\end{vmatrix}.
+&=\color{green}{+}\,\mathbf i\begin{vmatrix}\color{blue}{v_2}&\color{blue}{v_3}\\\color{orange}{w_2}&\color{orange}{w_3}\end{vmatrix}
+\color{red}{-}\,\mathbf j\begin{vmatrix}\color{blue}{v_1}&\color{blue}{v_3}\\\color{orange}{w_1}&\color{orange}{w_3}\end{vmatrix}\\
+&\quad\color{green}{+}\,\mathbf k\begin{vmatrix}\color{blue}{v_1}&\color{blue}{v_2}\\\color{orange}{w_1}&\color{orange}{w_2}\end{vmatrix}.
 \end{aligned}
 ```
+
+🟢 Termini con segno $+$.  
+🔴 Termine con segno $-$.
 
 I segni seguono lo [schema dei segni](#511--teorema-di-laplace): **non dimenticare il segno meno davanti a $\mathbf j$.**
 
@@ -1055,21 +1058,27 @@ Dati $A=(1,0,1)$, $B=(3,1,1)$, $C=(1,1,2)$, calcoliamo l'area del triangolo $ABC
 
 ```math
 \large
-\mathbf v=\overrightarrow{AB}=B-A=(2,1,0),\qquad
-\mathbf w=\overrightarrow{AC}=C-A=(0,1,1).
+\mathbf v=\overrightarrow{AB}=B-A=\color{blue}{(2,1,0)},\qquad
+\mathbf w=\overrightarrow{AC}=C-A=\color{orange}{(0,1,1)}.
 ```
+
+In blu la riga di $\overrightarrow{AB}$, in arancione quella di $\overrightarrow{AC}$:
 
 ```math
 \large
-\overrightarrow{AB}\times\overrightarrow{AC}=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\2&1&0\\0&1&1\end{pmatrix}
+\overrightarrow{AB}\times\overrightarrow{AC}=\det\begin{pmatrix}\mathbf i&\mathbf j&\mathbf k\\\color{blue}{2}&\color{blue}{1}&\color{blue}{0}\\\color{orange}{0}&\color{orange}{1}&\color{orange}{1}\end{pmatrix}
 ```
 
 ##### 🟢 Componente lungo i
 
-Si eliminano la prima riga e la prima colonna.
+Si eliminano la prima riga e la prima colonna (in grigio gli elementi esclusi).
 
 ```math
-\large \color{green}{+}\,\mathbf i\begin{vmatrix}1&0\\1&1\end{vmatrix}=(1-0)\,\mathbf i=\mathbf i
+\large \begin{pmatrix}\color{green}{\mathbf i}&\color{gray}{\mathbf j}&\color{gray}{\mathbf k}\\\color{gray}{2}&\color{blue}{1}&\color{blue}{0}\\\color{gray}{0}&\color{orange}{1}&\color{orange}{1}\end{pmatrix}
+```
+
+```math
+\large \color{green}{+}\,\mathbf i\begin{vmatrix}\color{blue}{1}&\color{blue}{0}\\\color{orange}{1}&\color{orange}{1}\end{vmatrix}=(1\cdot1-0\cdot1)\,\mathbf i=\mathbf i
 ```
 
 ##### 🔴 Componente lungo j
@@ -1077,7 +1086,11 @@ Si eliminano la prima riga e la prima colonna.
 Si eliminano la prima riga e la seconda colonna.
 
 ```math
-\large \color{red}{-}\,\mathbf j\begin{vmatrix}2&0\\0&1\end{vmatrix}=-(2-0)\,\mathbf j=-2\mathbf j
+\large \begin{pmatrix}\color{gray}{\mathbf i}&\color{red}{\mathbf j}&\color{gray}{\mathbf k}\\\color{blue}{2}&\color{gray}{1}&\color{blue}{0}\\\color{orange}{0}&\color{gray}{1}&\color{orange}{1}\end{pmatrix}
+```
+
+```math
+\large \color{red}{-}\,\mathbf j\begin{vmatrix}\color{blue}{2}&\color{blue}{0}\\\color{orange}{0}&\color{orange}{1}\end{vmatrix}=-(2\cdot1-0\cdot0)\,\mathbf j=-2\mathbf j
 ```
 
 ##### 🟢 Componente lungo k
@@ -1085,13 +1098,17 @@ Si eliminano la prima riga e la seconda colonna.
 Si eliminano la prima riga e la terza colonna.
 
 ```math
-\large \color{green}{+}\,\mathbf k\begin{vmatrix}2&1\\0&1\end{vmatrix}=(2-0)\,\mathbf k=2\mathbf k
+\large \begin{pmatrix}\color{gray}{\mathbf i}&\color{gray}{\mathbf j}&\color{green}{\mathbf k}\\\color{blue}{2}&\color{blue}{1}&\color{gray}{0}\\\color{orange}{0}&\color{orange}{1}&\color{gray}{1}\end{pmatrix}
+```
+
+```math
+\large \color{green}{+}\,\mathbf k\begin{vmatrix}\color{blue}{2}&\color{blue}{1}\\\color{orange}{0}&\color{orange}{1}\end{vmatrix}=(2\cdot1-1\cdot0)\,\mathbf k=2\mathbf k
 ```
 
 ##### Risultato
 
 ```math
-\large \overrightarrow{AB}\times\overrightarrow{AC}=\mathbf i-2\mathbf j+2\mathbf k=(1,-2,2)
+\large \overrightarrow{AB}\times\overrightarrow{AC}=\color{green}{\mathbf i}\color{red}{-2\mathbf j}\color{green}{+2\mathbf k}=(1,-2,2)
 ```
 
 ```math
@@ -1122,10 +1139,10 @@ Si calcola prima il prodotto vettoriale (un vettore), poi il prodotto scalare co
 Con $\mathbf v=(v_1,v_2,v_3)$, $\mathbf w=(w_1,w_2,w_3)$, $\mathbf u=(u_1,u_2,u_3)$:
 
 ```math
-\large\boxed{\mathbf v\cdot(\mathbf w\times\mathbf u)=\det\begin{pmatrix}v_1&v_2&v_3\\w_1&w_2&w_3\\u_1&u_2&u_3\end{pmatrix}}
+\large\boxed{\color{blue}{\mathbf v}\cdot(\color{orange}{\mathbf w}\times\color{purple}{\mathbf u})=\det\begin{pmatrix}\color{blue}{v_1}&\color{blue}{v_2}&\color{blue}{v_3}\\\color{orange}{w_1}&\color{orange}{w_2}&\color{orange}{w_3}\\\color{purple}{u_1}&\color{purple}{u_2}&\color{purple}{u_3}\end{pmatrix}}
 ```
 
-I tre vettori vanno disposti **per righe**, nello stesso ordine in cui compaiono nel prodotto misto.
+I tre vettori vanno disposti **per righe**, nello stesso ordine in cui compaiono nel prodotto misto: in blu $\mathbf v$, in arancione $\mathbf w$, in viola $\mathbf u$.
 
 **Dimostrazione.** Per l'Osservazione 26:
 
@@ -1138,13 +1155,13 @@ Facendo il prodotto scalare con $\mathbf v$:
 ```math
 \large
 \begin{aligned}
-\mathbf v\cdot(\mathbf w\times\mathbf u)&=v_1(w_2u_3-w_3u_2)\\
-&\quad+v_2(w_3u_1-w_1u_3)\\
-&\quad+v_3(w_1u_2-w_2u_1).
+\mathbf v\cdot(\mathbf w\times\mathbf u)&=\color{green}{+}\color{blue}{v_1}(w_2u_3-w_3u_2)\\
+&\quad\color{red}{-}\color{blue}{v_2}(w_1u_3-w_3u_1)\\
+&\quad\color{green}{+}\color{blue}{v_3}(w_1u_2-w_2u_1).
 \end{aligned}
 ```
 
-È esattamente lo sviluppo di Laplace lungo la prima riga della matrice dell'enunciato: il termine centrale è $-v_2(w_1u_3-w_3u_1)$, con il segno meno previsto dallo schema.
+Il termine centrale è stato riscritto raccogliendo il segno: $v_2(w_3u_1-w_1u_3)=-v_2(w_1u_3-w_3u_1)$. È esattamente lo sviluppo di Laplace lungo la prima riga della matrice dell'enunciato, con gli elementi della prima riga (in blu) e i segni $\color{green}{+}\,\color{red}{-}\,\color{green}{+}$.
 
 Nota: nella dimostrazione della dispensa compare un refuso; il prodotto da calcolare è $\mathbf w\times\mathbf u$, non $\mathbf v\times\mathbf w$.
 
@@ -1181,17 +1198,24 @@ dove l'ultima uguaglianza segue dalla definizione di prodotto scalare.
 Calcoliamo il volume del parallelepipedo individuato da
 
 ```math
-\large \mathbf v=(1,0,1),\quad \mathbf w=(2,1,0),\quad \mathbf u=(0,1,1).
+\large \mathbf v=\color{blue}{(1,0,1)},\quad \mathbf w=\color{orange}{(2,1,0)},\quad \mathbf u=\color{purple}{(0,1,1)}.
 ```
 
-Disponiamo i vettori per righe e sviluppiamo lungo la prima riga:
+Disponiamo i vettori per righe (blu, arancione, viola):
+
+```math
+\large \det\begin{pmatrix}\color{blue}{1}&\color{blue}{0}&\color{blue}{1}\\\color{orange}{2}&\color{orange}{1}&\color{orange}{0}\\\color{purple}{0}&\color{purple}{1}&\color{purple}{1}\end{pmatrix}
+```
+
+Sviluppiamo lungo la prima riga. Per ogni elemento blu si eliminano la sua riga e la sua colonna:
 
 ```math
 \large
 \begin{aligned}
-\det\begin{pmatrix}1&0&1\\2&1&0\\0&1&1\end{pmatrix}
-&=\color{green}{+1}(1-0)\color{red}{-0}(2-0)\color{green}{+1}(2-0)\\
-&=1-0+2=3.
+&\color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{1}&\color{orange}{0}\\\color{purple}{1}&\color{purple}{1}\end{vmatrix}
+\color{red}{-}\color{blue}{0}\begin{vmatrix}\color{orange}{2}&\color{orange}{0}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}
+\color{green}{+}\color{blue}{1}\begin{vmatrix}\color{orange}{2}&\color{orange}{1}\\\color{purple}{0}&\color{purple}{1}\end{vmatrix}\\
+&=1(1-0)-0(2-0)+1(2-0)=1-0+2=3.
 \end{aligned}
 ```
 

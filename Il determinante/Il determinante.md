@@ -1,6 +1,6 @@
 # Capitolo 5 — Il determinante
 
-**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 5.1–5.1.2, pp. 108–111 della dispensa; collegamenti ai §§ 5.2–5.3.  
+**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 5.1–5.1.3, pp. 108–111 della dispensa; collegamenti ai §§ 5.2–5.3.  
 **Ambito:** riepilogo degli argomenti studiati finora.
 
 ## 5.1 — Definizione e calcolo
@@ -252,13 +252,176 @@ Essendo $A$ invertibile, $\det(A)\neq0$. Dividendo entrambi i membri per $\det(A
 
 ### Formule da ricordare
 
-Vedi anche il [formulario generale](../Formule%20da%20ricordare.md).
+Vedi anche il [formulario generale](../Teoremi%20da%20ricordare.md).
 
 | Operazione | Determinante |
 |---|---|
 | Prodotto di matrici | $\det(AB)=\det(A)\det(B)$ |
 | Matrice inversa | $\det(A^{-1})=\frac{1}{\det(A)}$ |
 | Matrice identità | $\det(I_n)=1$ |
+
+## 5.1.3 — Determinante e operazioni elementari
+
+**Riferimento:** Osservazione 24 e Proposizione 17, p. 112 della dispensa.
+
+Per le matrici delle operazioni elementari valgono le identità:
+
+```math
+\large
+\det(S_{ij})=-1,\qquad
+\det(D_i(\lambda))=\lambda,\qquad
+\det(E_{ij}(\mu))=1.
+```
+
+Applicando Binet si ricavano i tre casi seguenti. In tutti i casi $B$ è la matrice ottenuta da $A$ dopo l'operazione.
+
+### 1. Scambio di due righe
+
+```math
+\large
+\boxed{\det(B)=-\det(A)}
+```
+
+Lo scambio cambia il segno, ma non il valore assoluto.
+
+```math
+\large
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+B=\begin{pmatrix}3&4\\1&2\end{pmatrix}
+```
+
+```math
+\large
+\det(A)=1\cdot4-2\cdot3=-2,\qquad
+\det(B)=3\cdot2-4\cdot1=2.
+```
+
+### 2. Moltiplicazione di una riga per uno scalare
+
+```math
+\large
+\boxed{\det(B)=\lambda\det(A)}
+```
+
+Moltiplicando una sola riga per $\lambda$ (non nullo per un'operazione elementare), il determinante viene moltiplicato per lo stesso fattore.
+
+```math
+\large
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\xrightarrow{R_1\leftarrow 2R_1}
+\begin{pmatrix}2&4\\3&4\end{pmatrix}
+```
+
+```math
+\large
+\det(B)=2\cdot4-4\cdot3=-4=2\det(A).
+```
+
+### 3. Somma di un multiplo di un'altra riga
+
+```math
+\large
+\boxed{\det(B)=\det(A)}
+```
+
+Sommare a una riga un multiplo di un'altra lascia invariato il determinante.
+
+```math
+\large
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\xrightarrow{R_2\leftarrow R_2-3R_1}
+\begin{pmatrix}1&2\\0&-2\end{pmatrix}
+```
+
+```math
+\large
+\det(B)=1\cdot(-2)-2\cdot0=-2=\det(A).
+```
+
+### Calcolo del determinante mediante Gauss
+
+Riduciamo $A$ a una matrice triangolare superiore $A'$ usando soltanto scambi di righe e somme di multipli di altre righe. Se $s$ è il numero di scambi, ogni scambio introduce un fattore $-1$, mentre le somme non modificano il determinante. Quindi:
+
+```math
+\large
+\det(A')=(-1)^s\det(A).
+```
+
+Poiché $(-1)^s$ vale $1$ oppure $-1$ ed è uguale al proprio inverso:
+
+```math
+\large
+\boxed{\det(A)=(-1)^s\det(A')}.
+```
+
+Essendo $A'$ triangolare, il suo determinante è il prodotto degli elementi della diagonale principale:
+
+```math
+\large
+\boxed{\det(A)=(-1)^s\prod_{i=1}^{n}a'_{ii}}
+```
+
+#### Spiegazione della formula
+
+| Simbolo | Significato |
+|---|---|
+| $A$ | Matrice originale |
+| $A'$ | Matrice triangolare ottenuta con Gauss |
+| $s$ | Numero di scambi di righe |
+| $n$ | Ordine della matrice quadrata |
+| $a'_{ii}$ | Elemento della diagonale principale in posizione $(i,i)$ |
+| $\prod$ | Produttoria: moltiplica gli elementi indicati |
+
+Per una matrice di ordine 3, la produttoria si sviluppa così:
+
+```math
+\large
+\det(A)=(-1)^s a'_{11}a'_{22}a'_{33}.
+```
+
+Se gli scambi sono pari (anche zero), il fattore è $+1$; se sono dispari, è $-1$.
+
+#### Esempio senza scambi
+
+```math
+\large
+A=\begin{pmatrix}1&2&3\\2&5&8\\3&7&12\end{pmatrix}
+```
+
+Applicando $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-3R_1$:
+
+```math
+\large
+\begin{pmatrix}1&2&3\\0&1&2\\0&1&3\end{pmatrix}
+\xrightarrow{R_3\leftarrow R_3-R_2}
+A'=\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}
+```
+
+```math
+\large
+\det(A)=(-1)^0\cdot1\cdot1\cdot1=\boxed{1}.
+```
+
+#### Esempio con uno scambio
+
+Supponiamo che, dopo un solo scambio e eventuali somme di multipli di righe, si ottenga:
+
+```math
+\large
+A'=\begin{pmatrix}2&4&1\\0&3&5\\0&0&4\end{pmatrix}
+```
+
+Il prodotto della diagonale è $2\cdot3\cdot4=24$. Lo scambio impone di cambiare il segno:
+
+```math
+\large
+\det(A)=(-1)^1\cdot24=\boxed{-24}.
+```
+
+**Attenzione:** la formula precedente presuppone che non siano state moltiplicate singole righe per scalari. Se si effettuano anche tali operazioni, bisogna dividere per il prodotto dei rispettivi fattori non nulli.
+
+Il metodo di Gauss è generalmente più efficiente di Laplace per matrici di ordine elevato.
 
 ## 5.2 — Determinante, rango e invertibilità
 

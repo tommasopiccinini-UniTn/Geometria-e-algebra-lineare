@@ -3,6 +3,36 @@
 **Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 5.1–5.1.3, pp. 108–111 della dispensa; collegamenti ai §§ 5.2–5.3.  
 **Ambito:** riepilogo degli argomenti studiati finora.
 
+## Indice
+
+- [5.1 — Definizione e calcolo](#51--definizione-e-calcolo)
+  - [5.1.1 — Teorema di Laplace](#511--teorema-di-laplace)
+  - [5.1.2 — Il teorema di Binet](#512--il-teorema-di-binet)
+  - [5.1.3 — Determinante e operazioni elementari](#513--determinante-e-operazioni-elementari)
+- [5.2 — Determinante, rango e invertibilità](#52--determinante-rango-e-invertibilità)
+  - [5.2.1 — Determinante e basi di R^n](#521--determinante-e-basi-di-rn)
+- [5.3 — Applicazioni](#53--applicazioni)
+  - [5.3.1 — Determinante e sistemi lineari: teorema di Cramer](#531--determinante-e-sistemi-lineari-teorema-di-cramer)
+  - [5.3.2 — Calcolo della matrice inversa](#532--calcolo-della-matrice-inversa)
+    - [1. Cofattore e matrice dei cofattori](#1-cofattore-e-matrice-dei-cofattori)
+    - [2. Determinante di una matrice 1×1](#2-determinante-di-una-matrice-11)
+    - [3. Proposizione 19 — Inversa mediante i cofattori](#3-proposizione-19--inversa-mediante-i-cofattori)
+    - [4. Inversa di una matrice 2×2 (Esempio 73)](#4-inversa-di-una-matrice-22-esempio-73)
+    - [5. Esempio numerico svolto](#5-esempio-numerico-svolto)
+  - [5.3.3 — Il prodotto vettoriale di vettori geometrici](#533--il-prodotto-vettoriale-di-vettori-geometrici)
+    - [1. Definizione 48](#1-definizione-48)
+    - [2. Osservazione 25 — Il modulo come area](#2-osservazione-25--il-modulo-come-area)
+    - [3. Proprietà](#3-proprietà)
+    - [4. Prodotto vettoriale in coordinate](#4-prodotto-vettoriale-in-coordinate)
+    - [5. Area di un triangolo](#5-area-di-un-triangolo)
+    - [6. Esempio 75 della dispensa](#6-esempio-75-della-dispensa)
+    - [7. Definizione 49 — Il prodotto misto](#7-definizione-49--il-prodotto-misto)
+    - [8. Osservazione 27 — Prodotto misto e determinante](#8-osservazione-27--prodotto-misto-e-determinante)
+    - [9. Osservazione 28 — Prodotto misto e volume](#9-osservazione-28--prodotto-misto-e-volume)
+    - [10. Esempio numerico svolto](#10-esempio-numerico-svolto)
+  - [Significato geometrico](#significato-geometrico)
+- [Riepilogo](#riepilogo)
+
 ## 5.1 — Definizione e calcolo
 
 Il determinante associa a ogni matrice quadrata reale un numero reale:

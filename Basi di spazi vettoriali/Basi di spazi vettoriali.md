@@ -315,47 +315,35 @@ v_3=(1,-1,-1),\quad v_4=(1,1,1).
 
 Verifichiamo che siano generatori di $\mathbb R^3$ ed estraiamone una base.
 
-**Passaggio 1 — Matrice dei generatori**
-
-```math
-\large A=\begin{pmatrix}
-\color{blue}{1}&\color{orange}{2}&\color{purple}{1}&\color{green}{1}\\
-\color{blue}{1}&\color{orange}{0}&\color{purple}{-1}&\color{green}{1}\\
-\color{blue}{0}&\color{orange}{-1}&\color{purple}{-1}&\color{green}{1}
-\end{pmatrix}.
-```
-
-Ogni colonna corrisponde a un vettore.
-
-**Passaggio 2 — Riduzione a scalini**
-
-Applichiamo $E_{21}(-1)$, ossia $R_2\leftarrow R_2-R_1$:
+**Matrice dei generatori e riduzione a scalini.** Ogni colonna corrisponde a un vettore. Applichiamo $R_2\leftarrow R_2-R_1$ e poi $R_3\leftarrow R_3-\frac12 R_2$:
 
 ```math
 \large
+\begin{gathered}
+A=\begin{pmatrix}
+\color{blue}{1}&\color{orange}{2}&\color{purple}{1}&\color{green}{1}\\
+\color{blue}{1}&\color{orange}{0}&\color{purple}{-1}&\color{green}{1}\\
+\color{blue}{0}&\color{orange}{-1}&\color{purple}{-1}&\color{green}{1}
+\end{pmatrix}
+\xrightarrow{E_{21}(-1)}
 \begin{pmatrix}
 1&2&1&1\\
 \color{green}{0}&\color{green}{-2}&\color{green}{-2}&\color{green}{0}\\
 0&-1&-1&1
-\end{pmatrix}.
-```
-
-Applichiamo $E_{32}(-1/2)$, ossia $R_3\leftarrow R_3-\frac12R_2$:
-
-```math
-\large
+\end{pmatrix}
+\\[6pt]
+\xrightarrow{E_{32}(-1/2)}
 A'=\begin{pmatrix}
 \color{green}{1}&2&1&1\\
 0&\color{green}{-2}&-2&0\\
 0&0&0&\color{green}{1}
-\end{pmatrix}.
+\end{pmatrix}
+\end{gathered}
 ```
 
-**Passaggio 3 — Individuazione dei pivot**
+**Pivot ed estrazione della base**
 
 I pivot sono nelle colonne 1, 2 e 4. Poiché il rango è 3, i vettori generano tutto $\mathbb R^3$.
-
-**Passaggio 4 — Estrazione della base**
 
 Torniamo alla matrice originale. Le colonne verdi sono quelle da conservare, la rossa è quella da eliminare.
 
@@ -384,28 +372,20 @@ v_2=(-1,2,-3,0),\quad
 v_3=(1,0,1,2).
 ```
 
-Costruiamo la matrice:
+**Matrice dei generatori e riduzione a scalini:**
 
 ```math
-\large A=\begin{pmatrix}0&-1&1\\1&2&0\\-1&-3&1\\1&0&2\end{pmatrix}.
-```
-
-Applichiamo lo scambio $S_{12}$:
-
-```math
-\large \begin{pmatrix}1&2&0\\0&-1&1\\-1&-3&1\\1&0&2\end{pmatrix}.
-```
-
-Applichiamo $E_{31}(1)$ e $E_{41}(-1)$:
-
-```math
-\large \begin{pmatrix}1&2&0\\0&-1&1\\0&-1&1\\0&-2&2\end{pmatrix}.
-```
-
-Infine applichiamo $E_{32}(-1)$ ed $E_{42}(-2)$:
-
-```math
-\large A'=\begin{pmatrix}\color{green}{1}&2&0\\0&\color{green}{-1}&1\\0&0&0\\0&0&0\end{pmatrix}.
+\large
+\begin{gathered}
+A=\begin{pmatrix}0&-1&1\\1&2&0\\-1&-3&1\\1&0&2\end{pmatrix}
+\xrightarrow{S_{12}}
+\begin{pmatrix}1&2&0\\0&-1&1\\-1&-3&1\\1&0&2\end{pmatrix}
+\\[6pt]
+\xrightarrow[E_{41}(-1)]{E_{31}(1)}
+\begin{pmatrix}1&2&0\\0&-1&1\\0&-1&1\\0&-2&2\end{pmatrix}
+\xrightarrow[E_{42}(-2)]{E_{32}(-1)}
+A'=\begin{pmatrix}\color{green}{1}&2&0\\0&\color{green}{-1}&1\\0&0&0\\0&0&0\end{pmatrix}
+\end{gathered}
 ```
 
 Il rango è 2; i pivot sono nelle colonne 1 e 2. Conserviamo i vettori originali:
@@ -619,64 +599,47 @@ v_3=(1,-1,1,0).
 
 Verifichiamo che siano linearmente indipendenti e completiamoli a una base di $\mathbb R^4$. Se sono indipendenti, dobbiamo aggiungere $4-3=1$ vettore.
 
-**Passaggio 1 — Costruiamo la matrice**
-
-Disponiamo i tre vettori a sinistra e i quattro vettori della base canonica a destra.
+**Matrice affiancata e riduzione a scalini.** I tre vettori sono a sinistra e la base canonica a destra. Le operazioni sono indicate sulle frecce:
 
 ```math
-\large
+\begin{gathered}
 (A\mid I_4)=
 \left(\begin{array}{ccc|cccc}
 \color{blue}{1}&\color{blue}{0}&\color{blue}{1}&\color{green}{1}&0&0&0\\
 \color{blue}{0}&\color{blue}{1}&\color{blue}{-1}&0&\color{green}{1}&0&0\\
 \color{blue}{-1}&\color{blue}{2}&\color{blue}{1}&0&0&\color{green}{1}&0\\
 \color{blue}{1}&\color{blue}{-1}&\color{blue}{0}&0&0&0&\color{green}{1}
-\end{array}\right).
-```
-
-**Passaggio 2 — Riduciamo a scalini**
-
-Applichiamo $E_{31}(1)$ ed $E_{41}(-1)$, ossia $R_3\leftarrow R_3+R_1$ e $R_4\leftarrow R_4-R_1$.
-
-```math
-\large
+\end{array}\right)
+\xrightarrow[E_{41}(-1)]{E_{31}(1)}
 \left(\begin{array}{ccc|cccc}
 1&0&1&1&0&0&0\\
 0&1&-1&0&1&0&0\\
 \color{green}{0}&2&2&1&0&1&0\\
 \color{green}{0}&-1&-1&-1&0&0&1
 \end{array}\right)
-```
-
-Applichiamo $E_{32}(-2)$ ed $E_{42}(1)$, ossia $R_3\leftarrow R_3-2R_2$ e $R_4\leftarrow R_4+R_2$.
-
-```math
-\large
+\\[8pt]
+\xrightarrow[E_{42}(1)]{E_{32}(-2)}
 \left(\begin{array}{ccc|cccc}
 1&0&1&1&0&0&0\\
 0&1&-1&0&1&0&0\\
 0&\color{green}{0}&4&1&-2&1&0\\
 0&\color{green}{0}&-2&-1&1&0&1
 \end{array}\right)
-```
-
-Infine applichiamo $E_{43}(1/2)$, ossia $R_4\leftarrow R_4+\frac12R_3$.
-
-```math
-\large
+\xrightarrow{E_{43}(1/2)}
 \left(\begin{array}{ccc|cccc}
 \color{blue}{1}&0&1&1&0&0&0\\
 0&\color{blue}{1}&-1&0&1&0&0\\
 0&0&\color{blue}{4}&1&-2&1&0\\
 0&0&0&\color{green}{\boxed{-\frac12}}&0&\frac12&1
 \end{array}\right)
+\end{gathered}
 ```
 
-**Passaggio 3 — Individuiamo i pivot**
+In notazione per righe: $R_3\leftarrow R_3+R_1$, $R_4\leftarrow R_4-R_1$; poi $R_3\leftarrow R_3-2R_2$, $R_4\leftarrow R_4+R_2$; infine $R_4\leftarrow R_4+\frac12R_3$.
+
+**Pivot e scelta del vettore da aggiungere**
 
 Le prime tre colonne contengono tre pivot (in blu): dunque i vettori iniziali sono linearmente indipendenti. Il quarto pivot (in verde) è nella prima colonna della parte destra, ossia la quarta colonna della matrice complessiva.
-
-**Passaggio 4 — Scegliamo il vettore da aggiungere**
 
 Il quarto pivot corrisponde alla colonna originale $e_1$ della matrice identità:
 
@@ -689,12 +652,11 @@ Non dobbiamo aggiungere la colonna modificata da Gauss, ma il vettore originale.
 La base cercata è:
 
 ```math
-\large \boxed{B=\{v_1,v_2,v_3,\color{green}{e_1}\}}
-```
-
-```math
 \large
-B=\{(1,0,-1,1),(0,1,2,-1),(1,-1,1,0),\color{green}{(1,0,0,0)}\}.
+\begin{gathered}
+\boxed{B=\{v_1,v_2,v_3,\color{green}{e_1}\}}\\[3pt]
+B=\{(1,0,-1,1),(0,1,2,-1),(1,-1,1,0),\color{green}{(1,0,0,0)}\}
+\end{gathered}
 ```
 
 Anche scegliendo $e_3$ si ottiene una base valida, poiché l'ultima riga della matrice ridotta presenta un coefficiente non nullo nella relativa colonna; tuttavia il procedimento con i pivot, nell'ordine delle colonne indicato sopra, seleziona $e_1$.
@@ -825,22 +787,10 @@ La dimensione dello spazio delle righe di una matrice è pari al suo rango.
 
 **Dimostrazione.** Supponiamo dapprima che $A$ sia a scalini e siano $r_1,\ldots,r_p$ le sue righe non nulle. Il pivot di ciascuna riga si trova in una posizione in cui tutte le righe successive hanno uno zero. In una combinazione lineare nulla delle righe, esaminando in ordine le colonne dei pivot, si ricava che tutti i coefficienti sono nulli. Pertanto le righe non nulle sono linearmente indipendenti e costituiscono una base dello spazio delle righe. La dimensione è $p=\mathrm{rg}(A)$.
 
-Se $A$ non è a scalini, sia $A'$ una sua forma a scalini. Ogni riga di $A'$ è combinazione lineare delle righe di $A$, perché è ottenuta tramite operazioni elementari. Quindi:
+Se $A$ non è a scalini, sia $A'$ una sua forma a scalini. Ogni riga di $A'$ è combinazione lineare delle righe di $A$, perché è ottenuta tramite operazioni elementari. Quindi $R(A')\subseteq R(A)$. Poiché le operazioni elementari sono reversibili, anche le righe di $A$ sono combinazioni lineari delle righe di $A'$, da cui $R(A)\subseteq R(A')$. In conclusione:
 
 ```math
-\large R(A')\subseteq R(A).
-```
-
-Le operazioni elementari sono reversibili. Anche ogni riga di $A$ è combinazione lineare delle righe di $A'$:
-
-```math
-\large R(A)\subseteq R(A').
-```
-
-Dalle due inclusioni segue:
-
-```math
-\large\boxed{R(A)=R(A')}
+\large R(A')\subseteq R(A),\quad R(A)\subseteq R(A')\quad\Longrightarrow\quad\boxed{R(A)=R(A')}
 ```
 
 Le righe non nulle di $A'$ costituiscono dunque una base anche dello spazio delle righe di $A$. Il loro numero coincide con il rango.
@@ -858,17 +808,11 @@ Pertanto $\dim(R(A))=2$.
 Consideriamo una nuova matrice non ancora ridotta a scalini:
 
 ```math
-\large A=\begin{pmatrix}1&2&3\\2&4&6\\1&3&4\end{pmatrix}.
-```
-
-Applichiamo $E_{21}(-2)$ ed $E_{31}(-1)$ e scambiamo la seconda e la terza riga con $S_{23}$:
-
-```math
-\large A'=\begin{pmatrix}
+\large A=\begin{pmatrix}1&2&3\\2&4&6\\1&3&4\end{pmatrix}\xrightarrow[E_{31}(-1),\,S_{23}]{E_{21}(-2)}A'=\begin{pmatrix}
 \boxed{1}&2&3\\
 0&\boxed{1}&1\\
 0&0&0
-\end{pmatrix}.
+\end{pmatrix}
 ```
 
 Il rango è 2.
@@ -880,11 +824,7 @@ Il rango è 2.
 \color{green}{1}&\color{green}{2}&\color{red}{3}\\
 \color{green}{2}&\color{green}{4}&\color{red}{6}\\
 \color{green}{1}&\color{green}{3}&\color{red}{4}
-\end{pmatrix}
-```
-
-```math
-\large\boxed{B_C=\{(1,2,1),(2,4,3)\}}
+\end{pmatrix}\quad\Longrightarrow\quad \boxed{B_C=\{(1,2,1),(2,4,3)\}}
 ```
 
 **Base dello spazio delle righe.** Si prelevano direttamente le righe non nulle della matrice ridotta.
@@ -894,11 +834,7 @@ Il rango è 2.
 \color{green}{1}&\color{green}{2}&\color{green}{3}\\
 \color{green}{0}&\color{green}{1}&\color{green}{1}\\
 \color{red}{0}&\color{red}{0}&\color{red}{0}
-\end{pmatrix}
-```
-
-```math
-\large\boxed{B_R=\{(1,2,3),(0,1,1)\}}
+\end{pmatrix}\quad\Longrightarrow\quad \boxed{B_R=\{(1,2,3),(0,1,1)\}}
 ```
 
 | Proprietà | Spazio delle colonne | Spazio delle righe |

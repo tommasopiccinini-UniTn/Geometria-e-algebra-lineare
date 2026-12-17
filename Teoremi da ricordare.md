@@ -214,3 +214,23 @@ In particolare, $n$ vettori linearmente indipendenti in uno spazio di dimensione
 | $U=\mathrm{Span}(v_1,\ldots,v_m)\subseteq\mathbb R^n$ | $\mathrm{rg}([v_1\mid\cdots\mid v_m])$ |
 
 Riferimento: § 6.2, pp. 129–130. [Spiegazioni ed esempi](Basi%20di%20spazi%20vettoriali/Basi%20di%20spazi%20vettoriali.md#62--dimensione-di-uno-spazio-vettoriale-e-completamento-ad-una-base).
+
+### 6.2.1 — Completamento di una base mediante Gauss
+
+Dati $m$ vettori linearmente indipendenti di $\mathbb R^n$, con $m<n$, affiancare alla matrice $A$ dei vettori per colonne la matrice identità:
+
+```math
+\large
+(A\mid I_n)=[v_1\mid\cdots\mid v_m\mid e_1\mid\cdots\mid e_n].
+```
+
+Ridurre a scalini mediante Gauss. I primi $m$ pivot corrispondono ai vettori iniziali; gli altri $n-m$ pivot individuano i vettori della base canonica da aggiungere.
+
+```math
+\large
+\boxed{B=\{v_1,\ldots,v_m,e_{j_1},\ldots,e_{j_{n-m}}\}}
+```
+
+**Attenzione:** scegliere i vettori originali della base canonica corrispondenti ai pivot, non le colonne modificate da Gauss. Ogni vettore canonico ha una componente uguale a 1 e tutte le altre uguali a 0. Si può usare anche un'altra base nota.
+
+Riferimento: § 6.2.1, pp. 130–131. [Procedimento ed Esempio 80](Basi%20di%20spazi%20vettoriali/Basi%20di%20spazi%20vettoriali.md#621--completamento-ad-una-base-di-un-insieme-di-vettori-linearmente-indipendenti-di-rn).

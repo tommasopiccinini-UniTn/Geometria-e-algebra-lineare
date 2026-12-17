@@ -7,3 +7,4 @@ Appunti organizzati per argomento:
 - [Capitolo 3 — Matrici](Matrici/Matrici.md)
 - [Capitolo 4 — Spazi vettoriali](Spazi%20vettoriali/Spazi%20vettoriali.md)
 - [Capitolo 5 — Il determinante](Il%20determinante/Il%20determinante.md)
+- [Capitolo 6 — Basi di spazi vettoriali](Basi%20di%20spazi%20vettoriali/Basi%20di%20spazi%20vettoriali.md)

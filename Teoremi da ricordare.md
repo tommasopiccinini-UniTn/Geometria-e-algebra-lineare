@@ -162,3 +162,55 @@ Riferimento: § 5.3.2, p. 115 della dispensa. [Spiegazione ed esempi](Il%20deter
 Il prodotto vettoriale è anticommutativo: $\mathbf v\times\mathbf w=-\,\mathbf w\times\mathbf v$.
 
 Riferimento: § 5.3.3, pp. 116–121 della dispensa. [Spiegazione ed esempi](Il%20determinante/Il%20determinante.md#533--il-prodotto-vettoriale-di-vettori-geometrici).
+
+## Capitolo 6 — Basi di spazi vettoriali
+
+### 6.1 — Esistenza e caratterizzazione di una base
+
+**Definizione 50.** Un insieme ordinato $B=\{v_1,\ldots,v_n\}$ di vettori di uno spazio vettoriale finitamente generato $V$ è una base se è un sistema di generatori di $V$ ed è linearmente indipendente.
+
+**Teorema 6.1.0.1.** Sia $V$ uno spazio vettoriale reale finitamente generato, con $V\neq\{0\}$. Allora:
+
+1. $V$ ammette una base.
+2. Un insieme ordinato $B=\{v_1,\ldots,v_n\}$ è una base di $V$ se e solo se ogni $v\in V$ si scrive in modo unico come combinazione lineare dei vettori di $B$.
+
+```math
+\large v=\lambda_1v_1+\cdots+\lambda_nv_n
+```
+
+**Estrazione di una base (§ 6.1.1).** Disporre i generatori per colonne, ridurre a scalini mediante Gauss e prelevare dalla matrice originale le colonne corrispondenti ai pivot.
+
+Riferimento: pp. 126–129. [Spiegazioni e dimostrazione](Basi%20di%20spazi%20vettoriali/Basi%20di%20spazi%20vettoriali.md#61--esistenza-delle-basi-ed-estrazione-di-una-base).
+
+### 6.2 — Dimensione e completamento ad una base
+
+**Teorema 6.2.0.1 — Completamento ad una base.** Sia $V$ uno spazio vettoriale reale finitamente generato non nullo e sia $B=\{b_1,\ldots,b_n\}$ una base di $V$. Ogni insieme di $m$ vettori linearmente indipendenti di $V$, con $m\leq n$, può essere completato a una base aggiungendo $n-m$ vettori scelti da $B$.
+
+```math
+\large \boxed{\text{Vettori da aggiungere}=n-m}
+```
+
+In particolare, $n$ vettori linearmente indipendenti in uno spazio di dimensione $n$ costituiscono una base.
+
+**Corollario 3.** Se $V$ ha una base di $n$ elementi, ogni insieme di $m>n$ vettori di $V$ è linearmente dipendente.
+
+```math
+\large \boxed{m>n\quad\Longrightarrow\quad\text{dipendenza lineare}}
+```
+
+**Corollario 4.** Se $V$ ha una base formata da $n$ elementi, ogni altra base di $V$ è formata da esattamente $n$ elementi.
+
+**Definizione 51 — Dimensione.** La dimensione di uno spazio vettoriale reale finitamente generato non nullo è il numero di vettori che formano una sua qualunque base. Se $B=\{b_1,\ldots,b_n\}$ è una base di $V$:
+
+```math
+\large \boxed{\dim(V)=n},\qquad \boxed{\dim(\{0\})=0}
+```
+
+| Spazio vettoriale | Dimensione |
+|---|---:|
+| $\mathbb R^n$ | $n$ |
+| $M_{m,n}(\mathbb R)$ | $mn$ |
+| $\mathbb R_d[x]$ | $d+1$ |
+| $U=\mathrm{Span}(v_1,\ldots,v_m)\subseteq\mathbb R^n$ | $\mathrm{rg}([v_1\mid\cdots\mid v_m])$ |
+
+Riferimento: § 6.2, pp. 129–130. [Spiegazioni ed esempi](Basi%20di%20spazi%20vettoriali/Basi%20di%20spazi%20vettoriali.md#62--dimensione-di-uno-spazio-vettoriale-e-completamento-ad-una-base).

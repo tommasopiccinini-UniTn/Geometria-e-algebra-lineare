@@ -1,6 +1,6 @@
 # Capitolo 6 — Basi di spazi vettoriali
 
-**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.2.1, pp. 126–131 della dispensa.
+**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.3, pp. 126–132 della dispensa.
 
 In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte nel Capitolo 4. Fissata una base ordinata di uno spazio vettoriale finitamente generato, a ogni vettore si può associare un'unica ennupla di coefficienti. Questa rappresentazione permette di ricondurre problemi in spazi vettoriali generici a problemi in spazi di ennuple.
 
@@ -28,6 +28,14 @@ In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte 
     - [Esempio 80](#esempio-80--completamento-ad-una-base-di-r4)
     - [Quali vettori si aggiungono?](#quali-vettori-si-aggiungono)
     - [Estrazione e completamento a confronto](#estrazione-e-completamento-a-confronto)
+- [6.3 — Spazio delle colonne e spazio delle righe di una matrice](#63--spazio-delle-colonne-e-spazio-delle-righe-di-una-matrice)
+  - [Spazio delle colonne](#spazio-delle-colonne)
+  - [Osservazione 29](#osservazione-29--dimensione-dello-spazio-delle-colonne)
+  - [Spazio delle righe](#spazio-delle-righe)
+  - [Proposizione 20](#proposizione-20--dimensione-dello-spazio-delle-righe)
+  - [Differenza tra il calcolo delle basi delle colonne e delle righe](#differenza-tra-il-calcolo-delle-basi-delle-colonne-e-delle-righe)
+  - [Corollario 5](#corollario-5--invarianza-del-rango)
+  - [Formule da ricordare](#formule-da-ricordare--spazio-delle-colonne-e-delle-righe)
 
 ## 6.1 — Esistenza delle basi ed estrazione di una base
 
@@ -722,6 +730,207 @@ Gauss determina quali di questi vettori aggiungere. Non occorre inventare un vet
 
 **Regola comune:** conservare i vettori della matrice originale corrispondenti alle colonne con pivot.
 
+
+## 6.3 — Spazio delle colonne e spazio delle righe di una matrice
+
+**Riferimento:** pp. 131–132 della dispensa. Gli esempi numerici che seguono sono illustrativi e aggiuntivi.
+
+### Spazio delle colonne
+
+Data una matrice $A\in M_{m,n}(\mathbb R)$, lo spazio delle colonne $C(A)$ è il sottospazio di $\mathbb R^m$ generato dalle $n$ colonne della matrice:
+
+```math
+\large\boxed{C(A)=\mathrm{Span}(c_1,\ldots,c_n)\subseteq\mathbb R^m}
+```
+
+#### Esempio illustrativo
+
+Consideriamo
+
+```math
+\large A=\begin{pmatrix}
+\color{blue}{1}&\color{orange}{2}&\color{purple}{3}&\color{green}{1}\\
+\color{blue}{0}&\color{orange}{1}&\color{purple}{1}&\color{green}{2}\\
+\color{blue}{0}&\color{orange}{0}&\color{purple}{0}&\color{green}{0}
+\end{pmatrix}.
+```
+
+Lo spazio delle colonne è
+
+```math
+\large C(A)=\mathrm{Span}\big((1,0,0),(2,1,0),(3,1,0),(1,2,0)\big).
+```
+
+Le colonne hanno tre componenti, quindi $C(A)\subseteq\mathbb R^3$.
+
+### Osservazione 29 — Dimensione dello spazio delle colonne
+
+La dimensione dello spazio delle colonne di una matrice è pari al suo rango.
+
+```math
+\large\boxed{\dim(C(A))=\mathrm{rg}(A)}
+```
+
+**Dimostrazione.** Per definizione, le colonne di $A$ generano $C(A)$. Riducendo $A$ a scalini, le posizioni dei pivot identificano le colonne originali che costituiscono una base. Il numero di elementi della base è quindi il numero dei pivot, ossia il rango di $A$.
+
+Nell'esempio precedente la matrice è già a scalini:
+
+```math
+\large A=\begin{pmatrix}
+\color{green}{\boxed{1}}&\color{green}{2}&\color{red}{3}&\color{red}{1}\\
+\color{green}{0}&\color{green}{\boxed{1}}&\color{red}{1}&\color{red}{2}\\
+\color{green}{0}&\color{green}{0}&\color{red}{0}&\color{red}{0}
+\end{pmatrix}.
+```
+
+I pivot si trovano nelle prime due colonne. Una base è:
+
+```math
+\large\boxed{B_C=\{(1,0,0),(2,1,0)\}}
+```
+
+Pertanto $\dim(C(A))=2$. Per trovare una base dello spazio delle colonne si prendono sempre le colonne della matrice originale corrispondenti ai pivot.
+
+### Spazio delle righe
+
+Data una matrice $A\in M_{m,n}(\mathbb R)$, lo spazio delle righe $R(A)$ è il sottospazio di $\mathbb R^n$ generato dalle $m$ righe:
+
+```math
+\large\boxed{R(A)=\mathrm{Span}(r_1,\ldots,r_m)\subseteq\mathbb R^n}
+```
+
+Riprendiamo la stessa matrice, evidenziando le righe:
+
+```math
+\large A=\begin{pmatrix}
+\color{blue}{1}&\color{blue}{2}&\color{blue}{3}&\color{blue}{1}\\
+\color{orange}{0}&\color{orange}{1}&\color{orange}{1}&\color{orange}{2}\\
+\color{purple}{0}&\color{purple}{0}&\color{purple}{0}&\color{purple}{0}
+\end{pmatrix}.
+```
+
+```math
+\large R(A)=\mathrm{Span}\big((1,2,3,1),(0,1,1,2),(0,0,0,0)\big).
+```
+
+Le righe hanno quattro componenti, quindi $R(A)\subseteq\mathbb R^4$.
+
+### Proposizione 20 — Dimensione dello spazio delle righe
+
+La dimensione dello spazio delle righe di una matrice è pari al suo rango.
+
+```math
+\large\boxed{\dim(R(A))=\mathrm{rg}(A)}
+```
+
+**Dimostrazione.** Supponiamo dapprima che $A$ sia a scalini e siano $r_1,\ldots,r_p$ le sue righe non nulle. Il pivot di ciascuna riga si trova in una posizione in cui tutte le righe successive hanno uno zero. In una combinazione lineare nulla delle righe, esaminando in ordine le colonne dei pivot, si ricava che tutti i coefficienti sono nulli. Pertanto le righe non nulle sono linearmente indipendenti e costituiscono una base dello spazio delle righe. La dimensione è $p=\mathrm{rg}(A)$.
+
+Se $A$ non è a scalini, sia $A'$ una sua forma a scalini. Ogni riga di $A'$ è combinazione lineare delle righe di $A$, perché è ottenuta tramite operazioni elementari. Quindi:
+
+```math
+\large R(A')\subseteq R(A).
+```
+
+Le operazioni elementari sono reversibili. Anche ogni riga di $A$ è combinazione lineare delle righe di $A'$:
+
+```math
+\large R(A)\subseteq R(A').
+```
+
+Dalle due inclusioni segue:
+
+```math
+\large\boxed{R(A)=R(A')}
+```
+
+Le righe non nulle di $A'$ costituiscono dunque una base anche dello spazio delle righe di $A$. Il loro numero coincide con il rango.
+
+Nell'esempio precedente:
+
+```math
+\large\boxed{B_R=\{(1,2,3,1),(0,1,1,2)\}}
+```
+
+Pertanto $\dim(R(A))=2$.
+
+### Differenza tra il calcolo delle basi delle colonne e delle righe
+
+Consideriamo una nuova matrice non ancora ridotta a scalini:
+
+```math
+\large A=\begin{pmatrix}1&2&3\\2&4&6\\1&3&4\end{pmatrix}.
+```
+
+Applichiamo $E_{21}(-2)$ ed $E_{31}(-1)$ e scambiamo la seconda e la terza riga con $S_{23}$:
+
+```math
+\large A'=\begin{pmatrix}
+\boxed{1}&2&3\\
+0&\boxed{1}&1\\
+0&0&0
+\end{pmatrix}.
+```
+
+Il rango è 2.
+
+**Base dello spazio delle colonne.** I pivot sono nelle prime due colonne: si prelevano le prime due colonne della matrice originale.
+
+```math
+\large A=\begin{pmatrix}
+\color{green}{1}&\color{green}{2}&\color{red}{3}\\
+\color{green}{2}&\color{green}{4}&\color{red}{6}\\
+\color{green}{1}&\color{green}{3}&\color{red}{4}
+\end{pmatrix}
+```
+
+```math
+\large\boxed{B_C=\{(1,2,1),(2,4,3)\}}
+```
+
+**Base dello spazio delle righe.** Si prelevano direttamente le righe non nulle della matrice ridotta.
+
+```math
+\large A'=\begin{pmatrix}
+\color{green}{1}&\color{green}{2}&\color{green}{3}\\
+\color{green}{0}&\color{green}{1}&\color{green}{1}\\
+\color{red}{0}&\color{red}{0}&\color{red}{0}
+\end{pmatrix}
+```
+
+```math
+\large\boxed{B_R=\{(1,2,3),(0,1,1)\}}
+```
+
+| Proprietà | Spazio delle colonne | Spazio delle righe |
+|---|---|---|
+| Notazione | $C(A)$ | $R(A)$ |
+| Spazio ambiente | $\mathbb R^m$ | $\mathbb R^n$ |
+| Matrice da cui estrarre la base | Originale | Ridotta a scalini |
+| Vettori da conservare | Colonne originali corrispondenti ai pivot | Righe non nulle della matrice ridotta |
+| Dimensione | $\mathrm{rg}(A)$ | $\mathrm{rg}(A)$ |
+
+### Corollario 5 — Invarianza del rango
+
+Sia $A\in M_{m,n}(\mathbb R)$. Il numero di pivot di ogni forma a scalini di $A$ è lo stesso.
+
+**Dimostrazione.** Qualunque forma a scalini di $A$ ha lo stesso spazio delle righe di $A$. Il numero dei pivot coincide con la dimensione di questo spazio e quindi non dipende dalla particolare sequenza di operazioni elementari utilizzata.
+
+### Formule da ricordare — Spazio delle colonne e delle righe
+
+```math
+\large\boxed{\dim(C(A))=\dim(R(A))=\mathrm{rg}(A)}
+```
+
+Se $A'$ è una forma a scalini di $A$:
+
+```math
+\large\boxed{R(A)=R(A')}
+```
+
+In generale non si può invece concludere che $C(A)=C(A')$: Gauss conserva lo spazio delle righe, ma non necessariamente lo spazio delle colonne.
+
+**Regola pratica:** per le colonne si torna alla matrice originale; per le righe si utilizzano direttamente le righe non nulle della matrice a scalini.
+
 ---
 
-**Prossima lezione:** 6.3 — Spazio delle colonne e spazio delle righe di una matrice (p. 131 della dispensa).
+**Prossima lezione:** 6.4 — Coordinate (pp. 132–133 della dispensa).

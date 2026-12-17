@@ -1,6 +1,6 @@
 # Capitolo 6 — Basi di spazi vettoriali
 
-**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.2, pp. 126–130 della dispensa.
+**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.2.1, pp. 126–131 della dispensa.
 
 In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte nel Capitolo 4. Fissata una base ordinata di uno spazio vettoriale finitamente generato, a ogni vettore si può associare un'unica ennupla di coefficienti. Questa rappresentazione permette di ricondurre problemi in spazi vettoriali generici a problemi in spazi di ennuple.
 
@@ -23,6 +23,11 @@ In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte 
   - [Definizione 51](#definizione-51--dimensione-di-uno-spazio-vettoriale)
   - [Esempio 79](#esempio-79--dimensioni-degli-spazi-vettoriali)
   - [Relazione tra dimensione, rango e basi](#relazione-tra-dimensione-rango-e-basi)
+  - [6.2.1 — Completamento ad una base](#621--completamento-ad-una-base-di-un-insieme-di-vettori-linearmente-indipendenti-di-rn)
+    - [Procedimento mediante Gauss](#procedimento-di-completamento-mediante-gauss)
+    - [Esempio 80](#esempio-80--completamento-ad-una-base-di-r4)
+    - [Quali vettori si aggiungono?](#quali-vettori-si-aggiungono)
+    - [Estrazione e completamento a confronto](#estrazione-e-completamento-a-confronto)
 
 ## 6.1 — Esistenza delle basi ed estrazione di una base
 
@@ -567,6 +572,156 @@ Lo spazio ambiente $\mathbb R^4$ ha dimensione 4, ma il sottospazio $U$ ha dimen
 
 Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
 
+
+## 6.2.1 — Completamento ad una base di un insieme di vettori linearmente indipendenti di R^n
+
+**Riferimento:** pp. 130–131 della dispensa.
+
+### Procedimento di completamento mediante Gauss
+
+Siano $v_1,\ldots,v_m$ vettori linearmente indipendenti di $\mathbb R^n$, con $m\leq n$.
+
+Se $m=n$, i vettori costituiscono già una base. Se $m<n$, dobbiamo aggiungere $n-m$ vettori.
+
+1. Disporre i vettori iniziali per colonne.
+2. Affiancare le colonne della matrice identità $I_n$, ossia i vettori della base canonica.
+3. Ridurre la matrice complessiva a scalini mediante operazioni sulle righe.
+4. Individuare i pivot e scegliere le corrispondenti colonne della matrice originale.
+
+```math
+\large
+(A\mid I_n)=
+[\color{blue}{v_1}\mid\cdots\mid\color{blue}{v_m}\mid
+\color{green}{e_1}\mid\cdots\mid\color{green}{e_n}]
+```
+
+I primi $m$ pivot corrispondono ai vettori iniziali, perché sono linearmente indipendenti. I successivi $n-m$ pivot indicano quali vettori della base canonica aggiungere. La matrice complessiva ha rango $n$.
+
+Si può affiancare anche una qualunque altra base nota di $\mathbb R^n$, ma la base canonica è generalmente la scelta più comoda.
+
+### Esempio 80 — Completamento ad una base di R^4
+
+Consideriamo:
+
+```math
+\large
+v_1=(1,0,-1,1),\quad v_2=(0,1,2,-1),\quad
+v_3=(1,-1,1,0).
+```
+
+Verifichiamo che siano linearmente indipendenti e completiamoli a una base di $\mathbb R^4$. Se sono indipendenti, dobbiamo aggiungere $4-3=1$ vettore.
+
+**Passaggio 1 — Costruiamo la matrice**
+
+Disponiamo i tre vettori a sinistra e i quattro vettori della base canonica a destra.
+
+```math
+\large
+(A\mid I_4)=
+\left(\begin{array}{ccc|cccc}
+\color{blue}{1}&\color{blue}{0}&\color{blue}{1}&\color{green}{1}&0&0&0\\
+\color{blue}{0}&\color{blue}{1}&\color{blue}{-1}&0&\color{green}{1}&0&0\\
+\color{blue}{-1}&\color{blue}{2}&\color{blue}{1}&0&0&\color{green}{1}&0\\
+\color{blue}{1}&\color{blue}{-1}&\color{blue}{0}&0&0&0&\color{green}{1}
+\end{array}\right).
+```
+
+**Passaggio 2 — Riduciamo a scalini**
+
+Applichiamo $E_{31}(1)$ ed $E_{41}(-1)$, ossia $R_3\leftarrow R_3+R_1$ e $R_4\leftarrow R_4-R_1$.
+
+```math
+\large
+\left(\begin{array}{ccc|cccc}
+1&0&1&1&0&0&0\\
+0&1&-1&0&1&0&0\\
+\color{green}{0}&2&2&1&0&1&0\\
+\color{green}{0}&-1&-1&-1&0&0&1
+\end{array}\right)
+```
+
+Applichiamo $E_{32}(-2)$ ed $E_{42}(1)$, ossia $R_3\leftarrow R_3-2R_2$ e $R_4\leftarrow R_4+R_2$.
+
+```math
+\large
+\left(\begin{array}{ccc|cccc}
+1&0&1&1&0&0&0\\
+0&1&-1&0&1&0&0\\
+0&\color{green}{0}&4&1&-2&1&0\\
+0&\color{green}{0}&-2&-1&1&0&1
+\end{array}\right)
+```
+
+Infine applichiamo $E_{43}(1/2)$, ossia $R_4\leftarrow R_4+\frac12R_3$.
+
+```math
+\large
+\left(\begin{array}{ccc|cccc}
+\color{blue}{1}&0&1&1&0&0&0\\
+0&\color{blue}{1}&-1&0&1&0&0\\
+0&0&\color{blue}{4}&1&-2&1&0\\
+0&0&0&\color{green}{\boxed{-\frac12}}&0&\frac12&1
+\end{array}\right)
+```
+
+**Passaggio 3 — Individuiamo i pivot**
+
+Le prime tre colonne contengono tre pivot (in blu): dunque i vettori iniziali sono linearmente indipendenti. Il quarto pivot (in verde) è nella prima colonna della parte destra, ossia la quarta colonna della matrice complessiva.
+
+**Passaggio 4 — Scegliamo il vettore da aggiungere**
+
+Il quarto pivot corrisponde alla colonna originale $e_1$ della matrice identità:
+
+```math
+\large \boxed{e_1=(1,0,0,0)}
+```
+
+Non dobbiamo aggiungere la colonna modificata da Gauss, ma il vettore originale.
+
+La base cercata è:
+
+```math
+\large \boxed{B=\{v_1,v_2,v_3,\color{green}{e_1}\}}
+```
+
+```math
+\large
+B=\{(1,0,-1,1),(0,1,2,-1),(1,-1,1,0),\color{green}{(1,0,0,0)}\}.
+```
+
+Anche scegliendo $e_3$ si ottiene una base valida, poiché l'ultima riga della matrice ridotta presenta un coefficiente non nullo nella relativa colonna; tuttavia il procedimento con i pivot, nell'ordine delle colonne indicato sopra, seleziona $e_1$.
+
+### Quali vettori si aggiungono?
+
+Se utilizziamo la base canonica per il completamento, i vettori aggiunti hanno sempre una sola componente uguale a 1 e tutte le altre uguali a 0. In $\mathbb R^4$ le possibilità sono:
+
+```math
+\large
+e_1=(\color{green}{1},0,0,0),\qquad
+e_2=(0,\color{green}{1},0,0)
+```
+
+```math
+\large
+e_3=(0,0,\color{green}{1},0),\qquad
+e_4=(0,0,0,\color{green}{1}).
+```
+
+Gauss determina quali di questi vettori aggiungere. Non occorre inventare un vettore né utilizzare le entrate della colonna modificata. Questa forma semplice vale per la scelta della base canonica; utilizzando una base nota diversa, i vettori aggiunti potranno avere altre componenti.
+
+**Consiglio pratico:** negli esercizi di completamento di una base di $\mathbb R^n$, affiancare la matrice identità $I_n$.
+
+### Estrazione e completamento a confronto
+
+| | Estrazione | Completamento |
+|---|---|---|
+| Partenza | Sistema di generatori | Vettori linearmente indipendenti |
+| Operazione | Eliminazione dei vettori superflui | Aggiunta dei vettori mancanti |
+| Metodo | Gauss sulla matrice dei generatori | Gauss con la base canonica affiancata |
+| Risultato | Base dello spazio generato | Base dello spazio da completare |
+
+**Regola comune:** conservare i vettori della matrice originale corrispondenti alle colonne con pivot.
+
 ---
 
-**Prossima lezione:** 6.2.1 — Completamento ad una base di un insieme di vettori linearmente indipendenti di R^n (pp. 130–131 della dispensa).
+**Prossima lezione:** 6.3 — Spazio delle colonne e spazio delle righe di una matrice (p. 131 della dispensa).

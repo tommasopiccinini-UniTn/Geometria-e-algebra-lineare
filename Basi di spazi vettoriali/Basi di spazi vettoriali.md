@@ -1,6 +1,6 @@
 # Capitolo 6 — Basi di spazi vettoriali
 
-**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.1.1, pp. 126–129 della dispensa.
+**Riferimento:** Elisa Postinghel, *Geometria e Algebra Lineare*, §§ 6.1–6.2, pp. 126–130 della dispensa.
 
 In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte nel Capitolo 4. Fissata una base ordinata di uno spazio vettoriale finitamente generato, a ogni vettore si può associare un'unica ennupla di coefficienti. Questa rappresentazione permette di ricondurre problemi in spazi vettoriali generici a problemi in spazi di ennuple.
 
@@ -12,11 +12,17 @@ In questo capitolo approfondiamo le basi degli spazi vettoriali già introdotte 
   - [Teorema 6.1.0.1 — Esistenza e caratterizzazione di una base](#teorema-6101--esistenza-e-caratterizzazione-di-una-base)
   - [Dimostrazione](#dimostrazione)
   - [Teoremi da ricordare](#teoremi-da-ricordare)
-
   - [6.1.1 — Estrazione di una base da un insieme di generatori di R^n](#611--estrazione-di-una-base-da-un-insieme-di-generatori-di-rn)
     - [Procedimento 1](#procedimento-1--estrazione-mediante-gauss)
     - [Esempio 77](#esempio-77--estrazione-di-una-base-di-r3)
     - [Esempio 78](#esempio-78--estrazione-di-una-base-di-un-sottospazio)
+- [6.2 — Dimensione di uno spazio vettoriale e completamento ad una base](#62--dimensione-di-uno-spazio-vettoriale-e-completamento-ad-una-base)
+  - [Teorema 6.2.0.1](#teorema-6201--completamento-ad-una-base)
+  - [Corollario 3](#corollario-3--numero-massimo-di-vettori-indipendenti)
+  - [Corollario 4](#corollario-4--numero-di-elementi-di-una-base)
+  - [Definizione 51](#definizione-51--dimensione-di-uno-spazio-vettoriale)
+  - [Esempio 79](#esempio-79--dimensioni-degli-spazi-vettoriali)
+  - [Relazione tra dimensione, rango e basi](#relazione-tra-dimensione-rango-e-basi)
 
 ## 6.1 — Esistenza delle basi ed estrazione di una base
 
@@ -408,6 +414,159 @@ Questi vettori generano tutto $U$, ma non tutto $\mathbb R^4$. Il terzo vettore 
 
 **Regola fondamentale:** prendere le colonne originali corrispondenti ai pivot, non le colonne della matrice ridotta.
 
+
+## 6.2 — Dimensione di uno spazio vettoriale e completamento ad una base
+
+**Riferimento:** pp. 129–130 della dispensa.
+
+Nel paragrafo precedente abbiamo estratto una base eliminando i generatori superflui. Ora affrontiamo il problema inverso: aggiungere vettori a un insieme linearmente indipendente per ottenere una base.
+
+### Teorema 6.2.0.1 — Completamento ad una base
+
+Sia $V$ uno spazio vettoriale reale finitamente generato, con $V\neq\{0\}$, e sia
+
+```math
+\large B=\{b_1,\ldots,b_n\}
+```
+
+una base di $V$. Dato un insieme di vettori linearmente indipendenti
+
+```math
+\large \{v_1,\ldots,v_m\}\subseteq V,\qquad m\leq n,
+```
+
+è possibile completarlo a una base di $V$ aggiungendo $n-m$ vettori opportunamente scelti da $B$.
+
+```math
+\large \boxed{\text{Numero di vettori da aggiungere}=n-m}
+```
+
+In particolare, se $m=n$, i vettori linearmente indipendenti costituiscono già una base di $V$.
+
+#### Esempio illustrativo
+
+In $\mathbb R^2$ consideriamo il vettore
+
+```math
+\large v_1=\color{blue}{(1,1)}
+```
+
+e la base canonica
+
+```math
+\large B=\{e_1,e_2\}=\{(1,0),(0,1)\}.
+```
+
+Il solo vettore $v_1$ genera una retta. Per ottenere una base di tutto il piano dobbiamo aggiungere $2-1=1$ vettore. Possiamo scegliere $e_1=(1,0)$, perché non è proporzionale a $v_1$.
+
+```math
+\large \boxed{B'=\{\color{blue}{(1,1)},\color{green}{(1,0)}\}}
+```
+
+I due vettori sono indipendenti e generano tutto $\mathbb R^2$.
+
+### Corollario 3 — Numero massimo di vettori indipendenti
+
+Sia $V$ uno spazio vettoriale reale finitamente generato con una base di $n$ elementi. Ogni insieme di $m$ vettori di $V$ con $m>n$ è linearmente dipendente.
+
+```math
+\large \boxed{m>n\quad\Longrightarrow\quad\text{dipendenza lineare}}
+```
+
+Se invece $m=n$, l'insieme può essere una base, purché sia linearmente indipendente.
+
+### Corollario 4 — Numero di elementi di una base
+
+Sia $V$ uno spazio vettoriale reale finitamente generato. Se $V$ ammette una base con $n$ elementi, ogni altra base di $V$ contiene esattamente $n$ elementi.
+
+Ad esempio, le seguenti sono tre basi diverse di $\mathbb R^2$:
+
+```math
+\large
+B_1=\{(1,0),(0,1)\},
+\qquad B_2=\{(1,1),(-1,1)\}
+```
+
+```math
+\large B_3=\{(2,1),(1,2)\}.
+```
+
+In tutti e tre i casi i vettori sono linearmente indipendenti e generano tutto il piano. Cambiano i vettori, ma non il loro numero.
+
+### Definizione 51 — Dimensione di uno spazio vettoriale
+
+La dimensione di uno spazio vettoriale reale finitamente generato non nullo è il numero di vettori che costituiscono una sua qualunque base.
+
+Se $B=\{b_1,\ldots,b_n\}$ è una base di $V$:
+
+```math
+\large \boxed{\dim(V)=n}
+```
+
+Per lo spazio nullo:
+
+```math
+\large \boxed{\dim(\{0\})=0}
+```
+
+La dimensione è dunque un invariante dello spazio vettoriale: non dipende dalla particolare base scelta.
+
+### Esempio 79 — Dimensioni degli spazi vettoriali
+
+| Spazio vettoriale | Dimensione |
+|---|---:|
+| $\mathbb R^2$ | 2 |
+| $\mathbb R^3$ | 3 |
+| $\mathbb R^n$ | $n$ |
+| $M_2(\mathbb R)$ — matrici 2×2 | 4 |
+| $M_3(\mathbb R)$ — matrici 3×3 | 9 |
+| $M_{m,n}(\mathbb R)$ — matrici m×n | $mn$ |
+| $\mathbb R_d[x]$ — polinomi di grado al massimo d | $d+1$ |
+
+I polinomi di grado al massimo $d$ hanno dimensione $d+1$ perché nella base canonica si conta anche il termine costante $1=x^0$.
+
+Per esempio:
+
+```math
+\large B=\{\color{blue}{1},\color{orange}{x},\color{green}{x^2},\color{purple}{x^3}\}
+```
+
+```math
+\large \boxed{\dim(\mathbb R_3[x])=4}
+```
+
+### Relazione tra dimensione, rango e basi
+
+Riprendiamo l'Esempio 78: il sottospazio $U$ di $\mathbb R^4$ è generato da tre vettori, ma la matrice dei generatori ridotta a scalini ha soltanto due pivot.
+
+```math
+\large A'=\begin{pmatrix}
+\color{green}{1}&2&0\\
+0&\color{green}{-1}&1\\
+0&0&0\\
+0&0&0
+\end{pmatrix}
+```
+
+Le due colonne pivot individuano due vettori originali che costituiscono una base di $U$.
+
+```math
+\large \boxed{\dim(U)=\mathrm{rg}(A)=2}
+```
+
+Lo spazio ambiente $\mathbb R^4$ ha dimensione 4, ma il sottospazio $U$ ha dimensione 2. La dimensione di un sottospazio non è il numero di componenti dei suoi vettori: è il numero di elementi di una sua base.
+
+### Teoremi da ricordare — Dimensione e completamento
+
+| Riferimento | Enunciato |
+|---|---|
+| Teorema 6.2.0.1 | Un insieme di $m$ vettori indipendenti può essere completato a una base di $n$ elementi aggiungendo $n-m$ vettori di una base nota. |
+| Corollario 3 | Più di $n$ vettori in uno spazio di dimensione $n$ sono linearmente dipendenti. |
+| Corollario 4 | Tutte le basi dello stesso spazio hanno lo stesso numero di elementi. |
+| Definizione 51 | La dimensione è il numero di vettori di una qualunque base; lo spazio nullo ha dimensione zero. |
+
+Vedi anche [Teoremi da ricordare](../Teoremi%20da%20ricordare.md).
+
 ---
 
-**Prossima lezione:** 6.2 — Dimensione di uno spazio vettoriale e completamento ad una base (p. 129 della dispensa).
+**Prossima lezione:** 6.2.1 — Completamento ad una base di un insieme di vettori linearmente indipendenti di R^n (pp. 130–131 della dispensa).
